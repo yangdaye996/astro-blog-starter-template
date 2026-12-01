@@ -22,7 +22,7 @@
 				letter-spacing: 0.03em;
 				line-height: 1.15;
 			}
-			/* 作答 = 一条模块色墨线，答在线上 */
+			/* 作答 = 一条模块色墨线，答在线上；闪烁光标示意「直接键入」 */
 			.entry-line {
 				text-align: center;
 				font-family: var(--font-num);
@@ -34,6 +34,22 @@
 				border-bottom: 2.5px solid var(--mod);
 				width: 7ch;
 				margin: 0 auto 10px;
+			}
+			.entry-line::after {
+				content: '';
+				display: inline-block;
+				width: 2.5px;
+				height: 0.8em;
+				margin-left: 3px;
+				vertical-align: -0.05em;
+				background: var(--mod);
+				animation: caret-blink 1.1s steps(1) infinite;
+			}
+			@keyframes caret-blink {
+				50% { opacity: 0; }
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.entry-line::after { animation: none; }
 			}
 			.feedback {
 				text-align: center;
@@ -85,6 +101,14 @@
 			.keypad button:disabled {
 				opacity: 0.5;
 				cursor: not-allowed;
+			}
+			/* 物理按键时对应屏上键闪光（JS 加类） */
+			.keypad button.pressed {
+				background: var(--mod-soft);
+				border-color: var(--mod);
+			}
+			.keypad button.wide.pressed {
+				background: color-mix(in srgb, var(--mod) 86%, #10142a);
 			}
 		</style>
 	</head>
@@ -154,7 +178,7 @@
 					<button data-value="120" aria-pressed="false">120 秒</button>
 				</div>
 				<div class="seg-title">题型随档位升级：L1 两位×一位 → L2 两位×两位（积三位）→ L3 两位×两位（积四位）</div>
-				<p class="hint">开始后可直接用物理键盘作答：数字键输入，回车提交，不必点屏上键盘。</p>
+				<p class="hint">按回车即可开始。作答直接用物理键盘：数字键输入（小键盘也行），回车提交，不必点屏上键盘。</p>
 				<div style="margin-top: 18px">
 					<button class="btn big" id="btn-start">开始训练</button>
 				</div>
@@ -186,7 +210,7 @@
 					<button class="wide" data-key="submit">提交（回车）</button>
 				</div>
 				<p class="kbd-hint">
-					<kbd>0</kbd>–<kbd>9</kbd> 输入 · <kbd>Enter</kbd> 提交 · <kbd>Backspace</kbd> 退格 · <kbd>S</kbd> 跳过
+					<kbd>0</kbd>–<kbd>9</kbd> 输入（小键盘亦可）· <kbd>Enter</kbd> 提交 · <kbd>Backspace</kbd> 退格 · <kbd>S</kbd> 跳过
 				</p>
 			</section>
 
@@ -200,6 +224,7 @@
 					<button class="btn" id="btn-again">再来一轮</button>
 					<a class="btn ghost" href="/stats/">看统计</a>
 				</div>
+				<p class="kbd-hint">按 <kbd>Enter</kbd> 再来一轮</p>
 			</section>
 		</main>
 

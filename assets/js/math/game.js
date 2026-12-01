@@ -3,7 +3,7 @@
 
 import { addSession, loadSessions } from '../store.js';
 import { bestSession } from '../stats.js';
-import { bindSeg, initSoundToggle } from '../ui.js';
+import { bindSeg, initSoundToggle, normKey, bindEnterStart } from '../ui.js';
 import { blip, buzz, chime } from '../audio.js';
 
 initSoundToggle();
@@ -200,13 +200,37 @@ $('keypad').addEventListener('click', (e) => {
 	}
 });
 
-// 物理键盘：数字键入、退格改正、回车提交、S 跳过（输入法组字期不响应）
+// 物理按键 → 屏上对应键亮一下：让「按键已收到」看得见
+function flashKey(key) {
+	const btn = $('keypad').querySelector(`[data-key="${key}"]`);
+	if (!btn) return;
+	btn.classList.add('pressed');
+	clearTimeout(btn._flashT);
+	btn._flashT = setTimeout(() => btn.classList.remove('pressed'), 150);
+}
+
+// 物理键盘：数字键入（小键盘/全角均可）、退格改正、回车提交、S 跳过
 document.addEventListener('keydown', (e) => {
-	if (!running || gameEl.hidden || e.isComposing) return;
-	if (e.key >= '0' && e.key <= '9') onKey(e.key);
-	else if (e.key === 'Backspace') onKey('back');
-	else if (e.key === 'Enter') {
+	if (!running || pending || gameEl.hidden) return;
+	const k = normKey(e);
+	if (k === null) return;
+	if (k >= '0' && k <= '9') {
+		e.preventDefault();
+		onKey(k);
+		flashKey(k);
+	} else if (k === 'Backspace') {
+		e.preventDefault();
+		onKey('back');
+		flashKey('back');
+	} else if (k === 'Enter') {
 		e.preventDefault();
 		onKey('submit');
-	} else if (e.key === 's' || e.key === 'S') onKey('skip');
+		flashKey('submit');
+	} else if (k === 's' || k === 'S') {
+		e.preventDefault();
+		onKey('skip');
+		flashKey('skip');
+	}
 });
+
+bindEnterStart(start, setupEl, resultEl);

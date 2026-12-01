@@ -4,7 +4,7 @@
 
 import { addSession, loadSessions } from '../store.js';
 import { bestSession } from '../stats.js';
-import { bindSeg, initSoundToggle } from '../ui.js';
+import { bindSeg, initSoundToggle, normKey, bindEnterStart } from '../ui.js';
 import { blip, buzz, chime } from '../audio.js';
 
 initSoundToggle();
@@ -88,7 +88,7 @@ function buildButtons() {
 		b.innerHTML = `${COLORS[i].name}<kbd>${i + 1}</kbd>`;
 		respEl.append(b);
 	}
-	$('kbd-hint').innerHTML = `按 <kbd>1</kbd>–<kbd>${colors}</kbd> 也能作答`;
+	$('kbd-hint').innerHTML = `按 <kbd>1</kbd>–<kbd>${colors}</kbd> 也能作答（小键盘亦可）`;
 }
 
 function renderProgress() {
@@ -212,9 +212,16 @@ respEl.addEventListener('click', (e) => {
 });
 
 document.addEventListener('keydown', (e) => {
-	if (!running || gameEl.hidden || e.isComposing) return;
-	if (e.key >= '1' && e.key <= '6') respond(Number(e.key) - 1);
+	if (!running || pending || gameEl.hidden) return;
+	const k = normKey(e);
+	if (k === null) return;
+	if (k >= '1' && k <= '6') {
+		e.preventDefault();
+		respond(Number(k) - 1);
+	}
 });
+
+bindEnterStart(start, setupEl, resultEl);
 
 $('btn-start').addEventListener('click', start);
 $('btn-again').addEventListener('click', start);

@@ -5,7 +5,7 @@
 
 import { addSession, loadSessions } from '../store.js';
 import { bestSession } from '../stats.js';
-import { bindSeg, initSoundToggle } from '../ui.js';
+import { bindSeg, initSoundToggle, normKey, bindEnterStart } from '../ui.js';
 import { blip, buzz, chime } from '../audio.js';
 
 initSoundToggle();
@@ -169,11 +169,9 @@ function finish(capped) {
 	resultEl.hidden = false;
 }
 
-gridEl.addEventListener('click', (e) => {
-	const btn = e.target.closest('button[data-i]');
-	if (!btn || phase !== 'input') return;
-	const i = Number(btn.dataset.i);
-
+// 点格判定：鼠标点击与键盘 1–9 共用同一条路径
+function pick(i) {
+	if (phase !== 'input') return;
 	if (i === seq[inputPos]) {
 		flash(i, 'ok', 220);
 		blip(pitch(i), 0.16);
@@ -192,7 +190,25 @@ gridEl.addEventListener('click', (e) => {
 		$('phase').textContent = '点错了，本轮结束';
 		later(() => finish(false), 650);
 	}
+}
+
+gridEl.addEventListener('click', (e) => {
+	const btn = e.target.closest('button[data-i]');
+	if (btn) pick(Number(btn.dataset.i));
 });
+
+// 键盘 1–9 按阅读顺序（左到右、上到下）对应九格，小键盘亦可
+document.addEventListener('keydown', (e) => {
+	if (gameEl.hidden) return;
+	const k = normKey(e);
+	if (k === null) return;
+	if (k >= '1' && k <= '9') {
+		e.preventDefault();
+		pick(Number(k) - 1);
+	}
+});
+
+bindEnterStart(start, setupEl, resultEl);
 
 $('btn-start').addEventListener('click', start);
 $('btn-again').addEventListener('click', start);

@@ -3,7 +3,7 @@
 
 import { addSession, loadSessions } from '../store.js';
 import { bestSession } from '../stats.js';
-import { bindSeg, initSoundToggle } from '../ui.js';
+import { bindSeg, initSoundToggle, bindEnterStart } from '../ui.js';
 import { bell } from '../audio.js';
 
 initSoundToggle();
@@ -134,6 +134,8 @@ function finish(completed) {
 }
 
 // ---------- 事件绑定 ----------
+
+bindEnterStart(start, setupEl, resultEl);
 
 $('btn-start').addEventListener('click', start);
 $('btn-again').addEventListener('click', start);

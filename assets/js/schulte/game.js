@@ -3,7 +3,7 @@
 
 import { addSession, loadSessions } from '../store.js';
 import { bestSession } from '../stats.js';
-import { bindSeg, initSoundToggle } from '../ui.js';
+import { bindSeg, initSoundToggle, bindEnterStart } from '../ui.js';
 import { blip, buzz, chime } from '../audio.js';
 
 initSoundToggle();
@@ -123,6 +123,8 @@ gridEl.addEventListener('click', (e) => {
 		renderProgress();
 	}
 });
+
+bindEnterStart(start, setupEl, resultEl);
 
 $('btn-start').addEventListener('click', start);
 $('btn-again').addEventListener('click', start);

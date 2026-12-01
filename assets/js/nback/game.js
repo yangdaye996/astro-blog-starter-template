@@ -3,7 +3,7 @@
 
 import { addSession, loadSessions } from '../store.js';
 import { bestSession } from '../stats.js';
-import { bindSeg, initSoundToggle } from '../ui.js';
+import { bindSeg, initSoundToggle, bindEnterStart } from '../ui.js';
 import { blip, buzz, chime } from '../audio.js';
 
 initSoundToggle();
@@ -187,9 +187,14 @@ $('btn-start').addEventListener('click', start);
 $('btn-again').addEventListener('click', start);
 $('btn-match').addEventListener('click', press);
 
+// 空格 = 匹配。修饰键组合（如 Ctrl+Space 切输入法）与组字期不劫持；
+// 非训练状态不拦截空格，页面照常滚屏。
 document.addEventListener('keydown', (e) => {
-	if (e.code === 'Space') {
-		e.preventDefault(); // 空格默认滚屏
-		if (running && !gameEl.hidden) press();
+	if (e.code !== 'Space' || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+	if (running && !gameEl.hidden) {
+		e.preventDefault();
+		press();
 	}
 });
+
+bindEnterStart(start, setupEl, resultEl);
