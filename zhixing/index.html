@@ -1,0 +1,1065 @@
+<!doctype html>
+<html class="no-js" lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>知行合一 · 心法阁 · 心智训练站</title>
+		<meta name="description" content="王阳明「知行合一」不是道德要求，是认知规律：知而不行，只是未知。原文五句、潜意识冰山模拟器、五步功夫、七日入门，与本站六个训练场一一对应。" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="/assets/css/base.css" />
+		<script>
+			document.documentElement.classList.remove('no-js');
+		</script>
+		<style>
+			/* ---------- 知行合一页专属 ---------- */
+			/* 竹简竖纹：英雄区的纸底纹理 */
+			.xf-hero {
+				background-image:
+					repeating-linear-gradient(90deg, rgb(156 107 18 / 0.05) 0 1px, transparent 1px 26px),
+					linear-gradient(180deg, var(--x-paper), #f6efe1);
+			}
+			.zx-hero-inner {
+				padding-right: 132px;
+			}
+			.zx-seal {
+				position: absolute;
+				right: 26px;
+				top: 34px;
+				width: 104px;
+				height: 104px;
+				color: var(--x-seal);
+				opacity: 0.82;
+				transform: rotate(-7deg);
+				z-index: 1;
+				pointer-events: none;
+				filter: drop-shadow(0 3px 6px rgb(158 59 46 / 0.2));
+			}
+			.zx-seal text {
+				font-family: "Songti SC", "SimSun", "Noto Serif SC", serif;
+			}
+			@media (max-width: 720px) {
+				.zx-hero-inner { padding-right: 0; }
+				.zx-seal { width: 72px; height: 72px; right: 16px; top: 18px; opacity: 0.5; }
+			}
+
+			/* 显意识 / 潜意识 比例条 */
+			.zx-ratio {
+				display: flex;
+				height: 46px;
+				border-radius: var(--radius-s);
+				overflow: hidden;
+				border: 1px solid var(--x-line);
+				margin: 4px 0 12px;
+			}
+			.zx-ratio .up {
+				flex: 0 0 16%;
+				min-width: 74px;
+				background: var(--surface);
+				color: var(--ink-2);
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				font-size: 11.5px;
+				line-height: 1.3;
+				border-right: 2px solid var(--x-gold-bright);
+			}
+			.zx-ratio .down {
+				flex: 1;
+				min-width: 0;
+				background: linear-gradient(100deg, var(--x-ink) 0%, var(--x-ink-2) 70%, #4a527a 100%);
+				color: var(--x-gold-bright);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 10px;
+				font-size: 13px;
+				font-weight: 700;
+				letter-spacing: 0.06em;
+			}
+			.zx-ratio .down span {
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+			.zx-ratio b {
+				font-family: var(--font-num);
+				font-size: 17px;
+				flex: none;
+			}
+			@media (max-width: 560px) {
+				.zx-ratio .down span { display: none; }
+				.zx-ratio .down::before {
+					content: "潜意识";
+					letter-spacing: 0.1em;
+				}
+			}
+
+			/* 模拟器：舞台 + 永久可见控制台 */
+			.zx-sim {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) 322px;
+				gap: 16px;
+				align-items: start;
+				margin: 16px 0;
+			}
+			.zx-stage {
+				position: relative;
+				border-radius: var(--radius);
+				overflow: hidden;
+				border: 1px solid #2f3550;
+				background: var(--x-ink);
+				box-shadow: var(--shadow-lift);
+			}
+			#zx-canvas {
+				display: block;
+				width: 100%;
+				height: 366px;
+			}
+			.zx-stage .xf-readout {
+				padding: 0 14px 14px;
+			}
+			.zx-phase {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				margin: 0;
+				padding: 10px 16px 12px;
+				font-size: 13px;
+				line-height: 1.5;
+				color: #c3c8dc;
+			}
+			.zx-phase::before {
+				content: "";
+				flex: none;
+				width: 7px;
+				height: 7px;
+				border-radius: 50%;
+				background: var(--x-gold-bright);
+				box-shadow: 0 0 0 3px rgb(224 169 46 / 0.2);
+			}
+			.zx-stage-tag {
+				position: absolute;
+				left: 14px;
+				top: 12px;
+				font-size: 11.5px;
+				letter-spacing: 0.14em;
+				font-weight: 700;
+				color: var(--x-gold);
+				background: rgb(255 255 255 / 0.72);
+				border-radius: 999px;
+				padding: 2px 10px;
+				pointer-events: none;
+			}
+			.zx-controls {
+				margin: 0;
+				position: sticky;
+				top: calc(var(--topbar-h) + 14px);
+				max-height: calc(100vh - var(--topbar-h) - 30px);
+				overflow-y: auto;
+			}
+			.zx-controls h3 {
+				display: flex;
+				align-items: baseline;
+				gap: 8px;
+			}
+			.zx-controls h3 span {
+				font-size: 11.5px;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				color: #8f97b3;
+				margin-left: auto;
+			}
+			.zx-ctl-group {
+				border-top: 1px solid rgb(255 255 255 / 0.12);
+				padding-top: 13px;
+				margin-top: 13px;
+			}
+			.zx-ctl-group:first-of-type {
+				border-top: none;
+				padding-top: 0;
+				margin-top: 0;
+			}
+			.zx-switches {
+				display: grid;
+				gap: 10px;
+			}
+			@media (max-width: 900px) {
+				.zx-sim { grid-template-columns: 1fr; }
+				.zx-controls { position: static; max-height: none; overflow: visible; }
+				#zx-canvas { height: 300px; }
+			}
+
+			/* 转化曲线 */
+			.zx-curve-wrap {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) 190px;
+				gap: 18px;
+				align-items: center;
+			}
+			#zx-curve {
+				display: block;
+				width: 100%;
+				height: auto;
+			}
+			.zx-legend {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+				font-size: 13.5px;
+			}
+			.zx-legend li {
+				display: flex;
+				align-items: baseline;
+				gap: 8px;
+				padding: 7px 0;
+				border-bottom: 1px dashed var(--line);
+				color: var(--ink-2);
+			}
+			.zx-legend li:last-child { border-bottom: none; }
+			.zx-legend .sw {
+				width: 22px;
+				height: 0;
+				flex: none;
+				border-top-width: 3px;
+				border-top-style: solid;
+				transform: translateY(-3px);
+			}
+			.zx-legend .n {
+				margin-left: auto;
+				font-family: var(--font-num);
+				font-variant-numeric: tabular-nums;
+				font-weight: 700;
+				color: var(--x-ink);
+			}
+			@media (max-width: 720px) {
+				.zx-curve-wrap { grid-template-columns: 1fr; }
+			}
+
+			/* 龙场之路：横向时间线 */
+			.zx-timeline {
+				display: flex;
+				gap: 0;
+				padding: 6px 2px 16px;
+				margin: 0;
+				list-style: none;
+			}
+			.zx-timeline li {
+				flex: 0 0 218px;
+				position: relative;
+				padding: 26px 18px 0 0;
+			}
+			.zx-timeline li::before {
+				content: "";
+				position: absolute;
+				left: 0;
+				top: 8px;
+				width: 100%;
+				height: 2px;
+				background: var(--x-line);
+			}
+			.zx-timeline li::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				top: 3px;
+				width: 12px;
+				height: 12px;
+				border-radius: 50%;
+				background: var(--x-paper);
+				border: 3px solid var(--x-gold);
+			}
+			.zx-timeline li.key::after {
+				background: var(--x-seal);
+				border-color: var(--x-seal);
+				box-shadow: 0 0 0 4px rgb(158 59 46 / 0.16);
+			}
+			.zx-timeline .y {
+				font-family: var(--font-num);
+				font-variant-numeric: tabular-nums;
+				font-size: 22px;
+				font-weight: 700;
+				color: var(--x-gold);
+				line-height: 1.1;
+			}
+			.zx-timeline li.key .y { color: var(--x-seal); }
+			.zx-timeline .t {
+				font-size: 15px;
+				font-weight: 800;
+				color: var(--x-ink);
+				margin: 3px 0 4px;
+			}
+			.zx-timeline .d {
+				font-size: 13px;
+				line-height: 1.7;
+				color: var(--ink-2);
+				margin: 0;
+			}
+			.zx-scroll-hint {
+				font-size: 12.5px;
+				color: var(--ink-3);
+				margin: 0;
+			}
+
+			/* 门诊：details 原生折叠，无 JS 也能读 */
+			.zx-clinic {
+				display: grid;
+				gap: 10px;
+				margin: 16px 0;
+			}
+			.zx-clinic details {
+				background: var(--surface);
+				border: 1px solid var(--line);
+				border-radius: var(--radius-s);
+				box-shadow: var(--shadow);
+				overflow: hidden;
+			}
+			.zx-clinic summary {
+				cursor: pointer;
+				list-style: none;
+				padding: 14px 18px;
+				font-size: 15.5px;
+				font-weight: 700;
+				color: var(--x-ink);
+				display: flex;
+				align-items: center;
+				gap: 10px;
+			}
+			.zx-clinic summary::-webkit-details-marker { display: none; }
+			.zx-clinic summary::before {
+				content: "问";
+				flex: none;
+				width: 24px;
+				height: 24px;
+				border-radius: 6px;
+				background: var(--x-gold-soft);
+				color: var(--x-gold);
+				font-size: 12.5px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+			.zx-clinic summary::after {
+				content: "＋";
+				margin-left: auto;
+				color: var(--x-gold);
+				font-family: var(--font-num);
+			}
+			.zx-clinic details[open] summary::after { content: "－"; }
+			.zx-clinic details[open] summary {
+				border-bottom: 1px solid var(--line);
+				background: var(--x-paper);
+			}
+			.zx-clinic .body {
+				padding: 16px 18px;
+				display: grid;
+				gap: 12px;
+			}
+			.zx-clinic .row {
+				display: grid;
+				grid-template-columns: 96px 1fr;
+				gap: 12px;
+				font-size: 14.5px;
+				line-height: 1.75;
+			}
+			.zx-clinic .row .k {
+				font-size: 12.5px;
+				font-weight: 700;
+				letter-spacing: 0.04em;
+				color: var(--ink-3);
+				padding-top: 2px;
+			}
+			.zx-clinic .row .v { color: var(--ink-2); }
+			.zx-clinic .row.rx .k { color: var(--x-gold); }
+			.zx-clinic .row.rx .v {
+				color: var(--x-ink);
+				background: var(--x-gold-soft);
+				border-radius: var(--radius-s);
+				padding: 8px 12px;
+			}
+			@media (max-width: 560px) {
+				.zx-clinic .row { grid-template-columns: 1fr; gap: 3px; }
+			}
+
+			/* 结尾大字 */
+			.zx-coda {
+				text-align: center;
+				padding: 30px 20px;
+				margin: 26px 0 0;
+				background:
+					radial-gradient(80% 120% at 50% 0%, rgb(224 169 46 / 0.18), transparent 62%),
+					linear-gradient(160deg, var(--x-ink), #191d2e);
+				border: 1px solid #2f3550;
+				border-radius: var(--radius);
+				color: #e8eaf2;
+			}
+			.zx-coda .q {
+				font-size: clamp(24px, 4.6vw, 36px);
+				font-weight: 800;
+				letter-spacing: 0.14em;
+				color: var(--x-gold-bright);
+				margin: 0;
+				line-height: 1.5;
+			}
+			.zx-coda .s {
+				font-size: 13px;
+				color: #9aa2bd;
+				margin: 10px 0 0;
+				letter-spacing: 0.06em;
+			}
+		</style>
+	</head>
+	<body class="mod-zhixing">
+		<header class="topbar">
+			<nav class="nav" aria-label="主导航">
+				<a class="brand" href="/">
+					<svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+						<circle cx="5" cy="7.5" r="2.7" fill="var(--m-math)" />
+						<circle cx="12" cy="7.5" r="2.7" fill="var(--m-schulte)" />
+						<circle cx="19" cy="7.5" r="2.7" fill="var(--m-span)" />
+						<circle cx="5" cy="16.5" r="2.7" fill="var(--m-nback)" />
+						<circle cx="12" cy="16.5" r="2.7" fill="var(--m-stroop)" />
+						<circle cx="19" cy="16.5" r="2.7" fill="var(--m-meditation)" />
+					</svg>
+					心智训练站
+				</a>
+				<div class="nav-links">
+					<a href="/">首页</a>
+					<a href="/math/">心算</a>
+					<a href="/nback/">N-back</a>
+					<a href="/schulte/">舒尔特</a>
+					<a href="/stroop/">色词</a>
+					<a href="/span/">序列</a>
+					<a href="/meditation/">冥想</a>
+					<a href="/stats/">统计</a>
+					<span class="nav-sep" aria-hidden="true"></span>
+					<a href="/zhixing/" aria-current="page">知行</a>
+					<a href="/jingjie/">心境</a>
+				</div>
+				<button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true">
+					<svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16.5 8.5a5 5 0 0 1 0 7" /><path d="M19 6a8.5 8.5 0 0 1 0 12" />
+					</svg>
+					<svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M17 9l4 6M21 9l-4 6" />
+					</svg>
+				</button>
+			</nav>
+		</header>
+
+		<main class="container wide">
+			<!-- 英雄区 -->
+			<section class="xf-hero">
+				<svg class="zx-seal" viewBox="0 0 100 100" aria-hidden="true">
+					<rect x="4" y="4" width="92" height="92" rx="9" fill="none" stroke="currentColor" stroke-width="5" />
+					<rect x="13.5" y="13.5" width="73" height="73" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" />
+					<text x="50" y="45" text-anchor="middle" font-size="30" font-weight="700" fill="currentColor">知</text>
+					<text x="50" y="80" text-anchor="middle" font-size="30" font-weight="700" fill="currentColor">行</text>
+				</svg>
+				<div class="xf-hero-inner zx-hero-inner">
+					<p class="xf-kicker">心法阁 · 其一</p>
+					<h1>知行合一</h1>
+					<p class="xf-lede">
+						不是「知道了就去做」，是<strong>做了才算真知道</strong>。<br />
+						王阳明说的不是道德要求，是认知规律——做不到，说明还没真知道。
+					</p>
+					<ul class="xf-chips">
+						<li class="xf-chip">王阳明 · 1472–1529</li>
+						<li class="xf-chip">《传习录》</li>
+						<li class="xf-chip">1509 年首提于贵阳书院</li>
+						<li class="xf-chip">心即理 · 知行合一 · 致良知</li>
+					</ul>
+					<div class="xf-hero-cta">
+						<a class="btn" href="#sim">拨一拨潜意识</a>
+						<a class="btn ghost" href="#week">七日入门</a>
+					</div>
+				</div>
+			</section>
+			<div class="xf-rule" aria-hidden="true"></div>
+
+			<div class="js-warn">
+				模拟器、勾选进度与曲线需要 JavaScript。正文、原文与练法不依赖脚本，照常可读。
+			</div>
+
+			<!-- 01 误解对照 -->
+			<section class="xf-sec xf-reveal" id="misread">
+				<div class="xf-sec-head">
+					<span class="idx">01</span>
+					<h2>一句被误读了五百年的话</h2>
+				</div>
+				<p class="sub">
+					多数人把「知行合一」听成了一句催促：你都懂了，怎么还不去做？于是它变成新的自责工具。
+					阳明的原意恰好相反——他是在告诉你，<strong>「懂了却做不到」这件事根本不存在</strong>。
+				</p>
+				<div class="xf-contrast">
+					<div class="wrong">
+						<h3>你以为的知行合一</h3>
+						<ul>
+							<li>先学明白，再去执行，知和行是两件事</li>
+							<li>做不到 = 意志力不够 = 我不够自律</li>
+							<li>靠打鸡血、立 flag、自我谴责来推动</li>
+							<li>读书、听课、收藏 = 我已经知道了</li>
+							<li>等「准备好了」再开始</li>
+						</ul>
+					</div>
+					<div class="right">
+						<h3>阳明说的知行合一</h3>
+						<ul>
+							<li>知与行是同一件事的两面，中间没有时间差</li>
+							<li>做不到 = 还没真知，道理只停在显意识</li>
+							<li>靠「事上磨」把道理压进潜意识，变成本能</li>
+							<li>闻到恶臭立刻皱眉——那才是知的样子</li>
+							<li>一念发动处便即是行，当下就开始磨</li>
+						</ul>
+					</div>
+				</div>
+				<p class="xf-note">
+					关键区别：把「知」当成脑子里的一句话，你永远在跟自己拔河；把「知」当成身体里的一种反应，行动就不需要说服。
+					这就是视频里说的「人生作弊器」——不是更用力，是换一层操作系统。
+				</p>
+			</section>
+
+			<!-- 02 原文 -->
+			<section class="xf-sec xf-reveal" id="quotes">
+				<div class="xf-sec-head">
+					<span class="idx">02</span>
+					<h2>《传习录》五句</h2>
+					<span class="aside">点「释义」展开</span>
+				</div>
+				<p class="sub">原文不长，五句就够。每句下面附白话释义与它实际要你做的事。</p>
+
+				<div class="xf-card paper">
+					<blockquote class="xf-quote">
+						<p class="q">知是行之始，行是知之成。</p>
+						<p class="src">《传习录 · 上》</p>
+						<details>
+							<summary>释义</summary>
+							<p class="a">
+								知是行动的主意，行是知的落实功夫。一个念头起来，行动已经开始了；行动走到底，这个知才算完成。
+								所以「知道」不是一个可以独立完成的动作——它必须在行里收尾。
+							</p>
+						</details>
+					</blockquote>
+				</div>
+
+				<div class="xf-card paper">
+					<blockquote class="xf-quote">
+						<p class="q">未有知而不行者。知而不行，只是未知。</p>
+						<p class="src">《传习录 · 上》</p>
+						<details>
+							<summary>释义</summary>
+							<p class="a">
+								不存在「真知道了却做不到」的人。你说你知道要早起却起不来，阳明会说：你只是<strong>听说过</strong>早起好，
+								你的身体仍然认定被窝更值。这不是意志问题，是知的深度问题。处方不是骂自己，是把知磨深。
+							</p>
+						</details>
+					</blockquote>
+				</div>
+
+				<div class="xf-card paper">
+					<blockquote class="xf-quote">
+						<p class="q">如好好色，如恶恶臭。</p>
+						<p class="src">《传习录 · 上》</p>
+						<details>
+							<summary>释义</summary>
+							<p class="a">
+								看见美好的颜色属「知」，喜欢它属「行」——但你不是看见之后再立一个心去喜欢，是看见的当下已经喜欢了。
+								闻到恶臭也一样，闻与厌恶同时发生。真知就是这个样子：<strong>感知与反应之间没有缝隙</strong>。
+							</p>
+						</details>
+					</blockquote>
+				</div>
+
+				<div class="xf-card paper">
+					<blockquote class="xf-quote">
+						<p class="q">人须在事上磨，方立得住，方能静亦定、动亦定。</p>
+						<p class="src">《传习录 · 下》</p>
+						<details>
+							<summary>释义</summary>
+							<p class="a">
+								只在静坐里求定，一遇事就散。必须在真实事务里磨——被误解时、被否定时、赶 deadline 时、想逃时。
+								磨到静的时候定、动的时候也定，那个知才长在身上。本站六个训练场就是给自己找的「事」。
+							</p>
+						</details>
+					</blockquote>
+				</div>
+
+				<div class="xf-card paper">
+					<blockquote class="xf-quote">
+						<p class="q">破山中贼易，破心中贼难。</p>
+						<p class="src">《与杨仕德薛尚谦书》· 平南赣后</p>
+						<details>
+							<summary>释义</summary>
+							<p class="a">
+								外面的对手看得见、打得着；心里的贼——好名、好胜、怕丢脸、贪舒服——看不见，却一直在替你开车。
+								斯特鲁普训练里那个「忍不住读字义」的冲动，就是一只最小号的心中贼。
+							</p>
+						</details>
+					</blockquote>
+				</div>
+			</section>
+
+			<!-- 03 潜意识操作系统 + 模拟器 -->
+			<section class="xf-sec xf-reveal" id="sim">
+				<div class="xf-sec-head">
+					<span class="idx">03</span>
+					<h2>潜意识操作系统</h2>
+					<span class="aside">可拨动的示意模型</span>
+				</div>
+				<p class="sub">
+					你能察觉到的念头只是水面上一小块；真正替你开车的是水面下的部分——习惯、欲望、身体记忆、情绪模式。
+					看书听课是往水面上放东西，<strong>事上磨才是把它压到水面以下</strong>。压下去了，行动就不再需要意志力。
+				</p>
+
+				<div class="xf-card paper">
+					<div class="zx-ratio" role="img" aria-label="显意识约占一小部分，潜意识占绝大部分">
+						<div class="up"><b class="num">5%</b><span>显意识</span></div>
+						<div class="down"><span>潜意识 · 习惯 · 欲望 · 身体记忆</span><b class="num">95%</b></div>
+					</div>
+					<p class="xf-src" style="margin: 0">
+						5% / 95% 是通俗心理学里常用的比喻性说法，不是精确测量值。这里用它说明一件事：
+						<strong>你说服得了的那部分，恰恰是不开车的那部分。</strong>
+					</p>
+				</div>
+
+				<div class="zx-sim">
+					<div class="zx-stage">
+						<span class="zx-stage-tag">冰山 · 念头沉降</span>
+						<canvas id="zx-canvas" width="720" height="366" role="img"
+							aria-label="冰山示意：一块「道理」随真知度上升从水面沉入潜意识，念头粒子被觉察后化金下沉"></canvas>
+						<p class="zx-phase" id="zx-phase">道理浮在水面：你还得说服自己。</p>
+						<div class="xf-readout">
+							<div class="cell">
+								<div class="v num" id="zx-out-z">0%</div>
+								<div class="l">真知度 · 道理沉了多少</div>
+							</div>
+							<div class="cell">
+								<div class="v seal num" id="zx-out-a">0%</div>
+								<div class="l">自动化 · 不需意志力</div>
+							</div>
+							<div class="cell">
+								<div class="v cool num" id="zx-out-n">0%</div>
+								<div class="l">内耗 · 两个自己在拔河</div>
+							</div>
+						</div>
+					</div>
+
+					<aside class="xf-panel zx-controls xf-scroll on-ink" aria-label="事上磨控制台">
+						<h3>事上磨 · 控制台<span>实时生效</span></h3>
+
+						<div class="zx-ctl-group xf-ctl">
+							<div class="xf-ctl-row">
+								<span class="lab" id="lab-reps">每日次数</span>
+								<span class="val num" id="val-reps">3 次</span>
+								<input class="xf-range" type="range" id="in-reps" min="0" max="12" step="1" value="3" aria-labelledby="lab-reps" />
+							</div>
+							<div class="xf-ctl-row">
+								<span class="lab" id="lab-minutes">单次投入</span>
+								<span class="val num" id="val-minutes">8 分</span>
+								<input class="xf-range" type="range" id="in-minutes" min="1" max="30" step="1" value="8" aria-labelledby="lab-minutes" />
+							</div>
+							<div class="xf-ctl-row">
+								<span class="lab" id="lab-aware">觉察 · 观照念头</span>
+								<span class="val num" id="val-aware">40%</span>
+								<input class="xf-range" type="range" id="in-aware" min="0" max="100" step="1" value="40" aria-labelledby="lab-aware" />
+							</div>
+							<div class="xf-ctl-row">
+								<span class="lab" id="lab-noise">私欲 · 干扰噪声</span>
+								<span class="val num" id="val-noise">55%</span>
+								<input class="xf-range" type="range" id="in-noise" min="0" max="100" step="1" value="55" aria-labelledby="lab-noise" />
+							</div>
+						</div>
+
+						<div class="zx-ctl-group xf-ctl">
+							<div class="xf-ctl-row">
+								<span class="lab" id="lab-delay">反馈延迟</span>
+								<span class="val num" id="val-delay">7 天</span>
+								<input class="xf-range" type="range" id="in-delay" min="0" max="30" step="1" value="7" aria-labelledby="lab-delay" />
+							</div>
+							<div class="xf-ctl-row">
+								<span class="lab" id="lab-grit">事情阻力</span>
+								<span class="val num" id="val-grit">2 档</span>
+								<input class="xf-range" type="range" id="in-grit" min="1" max="5" step="1" value="2" aria-labelledby="lab-grit" />
+							</div>
+							<div class="xf-ctl-row">
+								<span class="lab" id="lab-days">打磨天数</span>
+								<span class="val num" id="val-days">30 天</span>
+								<input class="xf-range" type="range" id="in-days" min="1" max="120" step="1" value="30" aria-labelledby="lab-days" />
+							</div>
+						</div>
+
+						<div class="zx-ctl-group zx-switches">
+							<label class="xf-switch">
+								<input type="checkbox" id="in-seal" checked />
+								<span>立志（有明确志向）</span>
+							</label>
+							<label class="xf-switch">
+								<input type="checkbox" id="in-particles" checked />
+								<span>显示念头粒子</span>
+							</label>
+							<label class="xf-switch" style="justify-content: space-between">
+								<span>渲染质量</span>
+								<select class="xf-select" id="in-quality" aria-label="渲染质量">
+									<option value="low">低 · 省电</option>
+									<option value="mid" selected>中 · 标准</option>
+									<option value="high">高 · 全特效</option>
+								</select>
+							</label>
+						</div>
+
+						<div class="zx-ctl-group xf-actions">
+							<button class="xf-btn" type="button" id="zx-reset">重置</button>
+							<button class="xf-btn" type="button" id="zx-random">随机一卦</button>
+							<button class="xf-btn" type="button" id="zx-export">导出参数</button>
+							<button class="xf-btn" type="button" id="zx-png">存为图片</button>
+						</div>
+					</aside>
+				</div>
+
+				<div class="xf-card">
+					<h3>转化曲线 · 真知 / 自动化 / 内耗</h3>
+					<div class="zx-curve-wrap">
+						<svg id="zx-curve" viewBox="0 0 620 230" role="img" aria-label="三条曲线随天数的变化：真知度上升、自动化滞后上升、内耗下降"></svg>
+						<ul class="zx-legend">
+							<li><span class="sw" style="border-color: #c9922a"></span>真知度<span class="n num" id="lg-z">—</span></li>
+							<li><span class="sw" style="border-color: #9e3b2e; border-top-style: dashed"></span>自动化<span class="n num" id="lg-a">—</span></li>
+							<li><span class="sw" style="border-color: #3a4160; border-top-style: dotted"></span>内耗<span class="n num" id="lg-n">—</span></li>
+						</ul>
+					</div>
+					<p class="hint" style="color: var(--ink-3); font-size: 13px; margin: 12px 0 0">
+						横轴 = 打磨天数，纵轴 = 百分比。三条线用不同线型区分，末端直接标数值。
+					</p>
+				</div>
+
+				<p class="xf-note">
+					这是一个<strong>示意模型</strong>，不是心理学测量：它把「重复 × 觉察 × 低干扰 × 快反馈」写成一条饱和曲线，
+					用来让「事上磨」这件事变得可拨动、可看见。真实的人比这复杂得多——但方向是对的：
+					次数与觉察推高真知，私欲与延迟拖住它，内耗随自动化上升而消退。
+				</p>
+			</section>
+
+			<!-- 04 五步功夫 -->
+			<section class="xf-sec xf-reveal" id="steps">
+				<div class="xf-sec-head">
+					<span class="idx">04</span>
+					<h2>五步功夫</h2>
+					<span class="aside">勾选存本机</span>
+				</div>
+				<p class="sub">阳明心学不是知识体系，是一套练法。五步依次做，每步给一件今天就能做完的事。</p>
+				<ol class="xf-steps" id="zx-steps">
+					<li class="xf-step">
+						<span class="n num">1</span>
+						<div>
+							<h3>立志</h3>
+							<p class="desc">「志不立，天下无可成之事。」没有方向，磨什么都散。立志不是喊口号，是选定一件你愿意长期成为的事。</p>
+							<p class="today"><b>今天：</b>写下一件你「知道却做不到」的事，只写一件。把它改成「我想成为什么样的人」的句式。</p>
+							<ul class="xf-check"><li><label><input type="checkbox" /><span class="txt">我已选定这一件，并写成了「成为」句</span></label></li></ul>
+						</div>
+					</li>
+					<li class="xf-step">
+						<span class="n num">2</span>
+						<div>
+							<h3>事上磨</h3>
+							<p class="desc">在真实事务里练，不在脑子里练。把目标砍到小得不可能失败，然后重复到身体记住。</p>
+							<p class="today"><b>今天：</b>把那件事砍成两分钟版本，立刻做掉一次。做完记下身体的感觉，不评价好坏。</p>
+							<ul class="xf-check"><li><label><input type="checkbox" /><span class="txt">两分钟版本已做完一次</span></label></li></ul>
+						</div>
+					</li>
+					<li class="xf-step">
+						<span class="n num">3</span>
+						<div>
+							<h3>省察克治</h3>
+							<p class="desc">念头一起就看见，看见就化掉。「一念发动处，便即是行了」——不是等做出来才管，是在念头处管。</p>
+							<p class="today"><b>今天：</b>想逃的那个瞬间，在心里说一句「我看见你了」，然后仍做两分钟。不评判，不压制。</p>
+							<ul class="xf-check"><li><label><input type="checkbox" /><span class="txt">今天至少觉察并标记了一次逃跑念头</span></label></li></ul>
+						</div>
+					</li>
+					<li class="xf-step">
+						<span class="n num">4</span>
+						<div>
+							<h3>致良知</h3>
+							<p class="desc">良知是那面能照见欲望与习气的镜子。让它做主，而不是让「怕丢脸」「想舒服」做主。</p>
+							<p class="today"><b>今天：</b>做一个你知道对、但没人会看见也不会夸你的小决定。做完不告诉任何人。</p>
+							<ul class="xf-check"><li><label><input type="checkbox" /><span class="txt">已完成一次「无人看见」的对的事</span></label></li></ul>
+						</div>
+					</li>
+					<li class="xf-step">
+						<span class="n num">5</span>
+						<div>
+							<h3>此心光明</h3>
+							<p class="desc">终点不是更用力，是不再需要说服自己。事情来了就做，做完就放下，心里没有第二个声音在拉扯。</p>
+							<p class="today"><b>今天：</b>睡前问一句——今天这件事，我还需要跟自己谈判吗？把答案写一个字。</p>
+							<ul class="xf-check"><li><label><input type="checkbox" /><span class="txt">已写下今天的一个字答案</span></label></li></ul>
+						</div>
+					</li>
+				</ol>
+				<div class="xf-progress">
+					<svg class="xf-ring" viewBox="0 0 56 56" aria-hidden="true">
+						<circle class="bg" cx="28" cy="28" r="24" fill="none" stroke-width="5" />
+						<circle class="fg" id="zx-steps-ring" cx="28" cy="28" r="24" fill="none" stroke-width="5" />
+					</svg>
+					<div>
+						<div class="pnum"><span id="zx-steps-done">0</span> / 5 步</div>
+						<div class="plabel" id="zx-steps-label">功夫还没起头。从第一步「立志」开始。</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 05 龙场之路 -->
+			<section class="xf-sec xf-reveal" id="timeline">
+				<div class="xf-sec-head">
+					<span class="idx">05</span>
+					<h2>龙场之路</h2>
+					<span class="aside">横向滚动 →</span>
+				</div>
+				<p class="sub">
+					知行合一不是书斋里想出来的。它来自廷杖、贬谪、瘴疠、石棺，和一场场真打出来的仗。
+					先看这个人经历了什么，再看他说的话，分量完全不同。
+				</p>
+				<div class="xf-card paper xf-scroll" style="padding: 18px 20px">
+					<ol class="zx-timeline">
+						<li>
+							<div class="y num">1472</div>
+							<div class="t">生于余姚</div>
+							<p class="d">浙江余姚，书香门第。少年时问塾师「何为第一等事」，答曰「读书做圣人」。</p>
+						</li>
+						<li>
+							<div class="y num">1489</div>
+							<div class="t">谒娄谅</div>
+							<p class="d">十八岁，途经广信拜谒娄谅，听到「圣人必可学而至」——这句话他记了一辈子。</p>
+						</li>
+						<li>
+							<div class="y num">1492</div>
+							<div class="t">格竹七日</div>
+							<p class="d">照着朱子「格物」去格庭前竹子，七日劳思成疾。结论：物理与吾心终判为二，路走不通。</p>
+						</li>
+						<li class="key">
+							<div class="y num">1506</div>
+							<div class="t">廷杖 · 贬龙场</div>
+							<p class="d">上疏救戴铣，忤刘瑾，廷杖四十，贬贵州龙场驿丞。赴任途中被追杀，伪造投江才脱身。</p>
+						</li>
+						<li class="key">
+							<div class="y num">1508</div>
+							<div class="t">龙场悟道</div>
+							<p class="d">瘴疠之地，无屋可居，自凿石椁。夜半大悟：「圣人之道，吾性自足，向之求理于事物者误也。」</p>
+						</li>
+						<li class="key">
+							<div class="y num">1509</div>
+							<div class="t">首提知行合一</div>
+							<p class="d">在贵阳文明书院讲学，第一次把「知行合一」讲给世人。听者哗然，以为异说。</p>
+						</li>
+						<li>
+							<div class="y num">1516</div>
+							<div class="t">巡抚南赣</div>
+							<p class="d">平南赣诸寇。写给弟子的信里落下那句：「破山中贼易，破心中贼难。」</p>
+						</li>
+						<li class="key">
+							<div class="y num">1519</div>
+							<div class="t">四十三天平宁王</div>
+							<p class="d">宁王朱宸濠反，阳明以临时拼凑之兵四十三天平定。事后遭构陷，几近杀身——事上磨到了极处。</p>
+						</li>
+						<li>
+							<div class="y num">1521</div>
+							<div class="t">始揭致良知</div>
+							<p class="d">经宸濠、忠泰之变，益信良知足以忘患难、出生死，正式揭「致良知」之教。</p>
+						</li>
+						<li>
+							<div class="y num">1527</div>
+							<div class="t">天泉证道</div>
+							<p class="d">出征思田前夜，于天泉桥立四句教：无善无恶心之体，有善有恶意之动，知善知恶是良知，为善去恶是格物。</p>
+						</li>
+						<li class="key">
+							<div class="y num">1529</div>
+							<div class="t">此心光明</div>
+							<p class="d">病逝于江西南安舟中。弟子问遗言，答：「此心光明，亦复何言。」</p>
+						</li>
+					</ol>
+				</div>
+				<p class="zx-scroll-hint">共 11 个节点 · 朱砂点为转折处</p>
+			</section>
+
+			<!-- 06 六模块映射 -->
+			<section class="xf-sec xf-reveal" id="gym">
+				<div class="xf-sec-head">
+					<span class="idx">06</span>
+					<h2>六个训练场就是器械</h2>
+				</div>
+				<p class="sub">
+					心法最怕空谈。本站这六个训练场不是随便摆的小游戏——每一个都对应阳明功夫里的一块，
+					而且都逼你<strong>输出</strong>，不许只在脑子里「会」。这就是最小规模的事上磨。
+				</p>
+				<div class="xf-table-wrap">
+					<table class="xf-table">
+						<thead>
+							<tr><th>训练场</th><th>磨的是哪一块</th><th>心法对应</th></tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td><a href="/math/">心算</a></td>
+								<td>限时把答案写出来。脑子里「会」不算，输出出来才算。</td>
+								<td>知是行之始，行是知之成</td>
+							</tr>
+							<tr>
+								<td><a href="/nback/">N-back</a></td>
+								<td>刺激来了就标记，不追不拒，漏了也不懊恼，下一个照常。</td>
+								<td>省察 · 念头起处即看见</td>
+							</tr>
+							<tr>
+								<td><a href="/schulte/">舒尔特</a></td>
+								<td>注意广度只能一遍遍点出来，想是想不大的。</td>
+								<td>人须在事上磨</td>
+							</tr>
+							<tr>
+								<td><a href="/stroop/">色词</a></td>
+								<td>字义是那只「山中贼」，墨色才是当下的事实。忍住不读，就是破贼。</td>
+								<td>破心中贼难</td>
+							</tr>
+							<tr>
+								<td><a href="/span/">序列</a></td>
+								<td>复现闪光的次序，等于观照念头生起的次序，一格都不能乱。</td>
+								<td>省察克治</td>
+							</tr>
+							<tr>
+								<td><a href="/meditation/">冥想</a></td>
+								<td>静坐时看着呼吸跑掉再拉回来——静亦定的练习，动亦定的底子。</td>
+								<td>澄明那面镜子</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="xf-note">
+					练法建议：每天挑一个模块练一轮，把它当成「今天的事」。成绩不是目的，
+					<strong>「在不想练的那一刻仍然练了」</strong>才是那一次事上磨。
+				</p>
+			</section>
+
+			<!-- 07 门诊 -->
+			<section class="xf-sec xf-reveal" id="clinic">
+				<div class="xf-sec-head">
+					<span class="idx">07</span>
+					<h2>知而不行 · 门诊</h2>
+					<span class="aside">点开看处方</span>
+				</div>
+				<p class="sub">四个最常见的「道理我都懂」。每一条都拆成三层：显意识说什么、潜意识实际在算什么、事上磨怎么开方。</p>
+				<div class="zx-clinic">
+					<details>
+						<summary>知道要早起，闹钟一响还是按掉</summary>
+						<div class="body">
+							<div class="row"><span class="k">显意识</span><span class="v">早起效率高，一天多出两小时，我明明知道。</span></div>
+							<div class="row"><span class="k">潜意识</span><span class="v">被窝 = 安全 + 即时奖励；起床 = 冷 + 不确定 + 延迟奖励。它算的是当下这笔账，不是全年那笔。</span></div>
+							<div class="row rx"><span class="k">事上磨</span><span class="v">不跟意志力谈判。把「早起」换成「脚落地」这一个动作：闹钟响只要求坐起来把脚放到地上，其余不管。连续七天，让身体先记住落地这件事，再谈早起干什么。</span></div>
+						</div>
+					</details>
+					<details>
+						<summary>知道该运动，卡办了只去两次</summary>
+						<div class="body">
+							<div class="row"><span class="k">显意识</span><span class="v">运动对身体好，还能改善情绪，这有什么好犹豫的。</span></div>
+							<div class="row"><span class="k">潜意识</span><span class="v">「去健身房」是一整套流程：换衣、路上、器械、洗澡、回来。它评估的是总成本，不是「运动」两个字。成本高于奖励，就不启动。</span></div>
+							<div class="row rx"><span class="k">事上磨</span><span class="v">把成本砍到近乎为零：在家、不换衣服、只做五个深蹲。奖励立刻给——做完马上记录一行。磨的是「启动」这个反射，不是运动量。量是后来的事。</span></div>
+						</div>
+					</details>
+					<details>
+						<summary>知道不该刷手机，手指已经在滑</summary>
+						<div class="body">
+							<div class="row"><span class="k">显意识</span><span class="v">再刷十分钟就去做正事。</span></div>
+							<div class="row"><span class="k">潜意识</span><span class="v">滑动 = 不确定的小奖励，这是被专门设计出来的回路。它比你的道理快几百毫秒，你根本来不及「决定」。</span></div>
+							<div class="row rx"><span class="k">事上磨</span><span class="v">别在回路里跟它比速度，改环境：正事开始前把手机放到另一个房间。同时练觉察——手指伸出去的那一瞬标记「我看见你了」，标记本身就插进了刺激与反应之间的缝。</span></div>
+						</div>
+					</details>
+					<details>
+						<summary>知道该表达，话到嘴边又咽回去</summary>
+						<div class="body">
+							<div class="row"><span class="k">显意识</span><span class="v">这个想法有价值，应该说。</span></div>
+							<div class="row"><span class="k">潜意识</span><span class="v">说了可能被否、可能丢脸、可能显得爱出风头。它把「被评价的风险」标成了生存级威胁，于是先替你闭嘴。</span></div>
+							<div class="row rx"><span class="k">事上磨</span><span class="v">这只贼叫「好名」。从最低风险处磨：先在一个人的会上说一句，再在三个人的会上说一句。每次说完立刻记录「实际后果」，用真实数据覆盖它脑子里的灾难预测。</span></div>
+						</div>
+					</details>
+				</div>
+			</section>
+
+			<!-- 08 七日入门 -->
+			<section class="xf-sec xf-reveal" id="week">
+				<div class="xf-sec-head">
+					<span class="idx">08</span>
+					<h2>七日入门</h2>
+					<span class="aside">勾选存本机</span>
+				</div>
+				<p class="sub">不用读完《传习录》才开始。七天，每天一件小事，把「知」往水面下压一厘米。</p>
+				<div class="xf-card">
+					<div class="xf-progress" style="margin-bottom: 6px">
+						<svg class="xf-ring" viewBox="0 0 56 56" aria-hidden="true">
+							<circle class="bg" cx="28" cy="28" r="24" fill="none" stroke-width="5" />
+							<circle class="fg" id="zx-week-ring" cx="28" cy="28" r="24" fill="none" stroke-width="5" />
+						</svg>
+						<div>
+							<div class="pnum"><span id="zx-week-done">0</span> / 7 天</div>
+							<div class="plabel" id="zx-week-label">还没起头。第一天只需要写下一件事。</div>
+						</div>
+						<button class="xf-btn" type="button" id="zx-week-clear" style="margin-left: auto">清空重来</button>
+					</div>
+					<ul class="xf-check" id="zx-week">
+						<li><label><input type="checkbox" /><span class="txt"><span class="day">D1</span>立志：写下一件你「知道却做不到」的事，只写一件，写成「我想成为…」的句式。</span></label></li>
+						<li><label><input type="checkbox" /><span class="txt"><span class="day">D2</span>最小行：把它砍到两分钟能做完的版本，今天做掉，不追求做好。</span></label></li>
+						<li><label><input type="checkbox" /><span class="txt"><span class="day">D3</span>觉察：想逃的瞬间在心里说「我看见你了」，不评判、不压制，然后仍做两分钟。</span></label></li>
+						<li><label><input type="checkbox" /><span class="txt"><span class="day">D4</span>事上磨：同一件小事再做一次，做完记下身体的感觉（松、紧、烦、平）。</span></label></li>
+						<li><label><input type="checkbox" /><span class="txt"><span class="day">D5</span>克治：找出一个把你拉走的干扰源，今天物理隔离它一次（放远、关掉、卸载其一）。</span></label></li>
+						<li><label><input type="checkbox" /><span class="txt"><span class="day">D6</span>反馈：把做完的事告诉一个人，或写一行结果——让奖励尽快到账。</span></label></li>
+						<li><label><input type="checkbox" /><span class="txt"><span class="day">D7</span>印证：回看七天，问自己「这件事现在还需要说服自己吗？」把答案写下来。</span></label></li>
+					</ul>
+					<p class="xf-note" id="zx-week-empty" hidden style="border-left-color: var(--x-gold); background: var(--x-gold-soft); color: var(--x-ink)">
+						七天都勾满了。接下来不用再加天数——把 D2 那件小事继续做下去，磨到不需要想起它。
+					</p>
+				</div>
+			</section>
+
+			<!-- 结尾 -->
+			<div class="zx-coda xf-reveal">
+				<p class="q">此心光明，亦复何言</p>
+				<p class="s">王阳明临终遗言 · 1529 年 · 江西南安舟中</p>
+			</div>
+
+			<!-- 09 出处 -->
+			<section class="xf-sec xf-reveal" id="src">
+				<div class="xf-sec-head">
+					<span class="idx">09</span>
+					<h2>出处与参考</h2>
+				</div>
+				<div class="xf-card xf-src">
+					<p style="margin: 0 0 6px; color: var(--ink-2); font-weight: 700">原典</p>
+					<ul>
+						<li>《传习录》上、中、下卷 —— 本页引文均出此书（「破山中贼易」一句出自《与杨仕德薛尚谦书》，见《王文成公全书》）。</li>
+						<li>《王文成公全书》· 年谱 —— 龙场之路各节点年份据此。</li>
+					</ul>
+					<p style="margin: 14px 0 6px; color: var(--ink-2); font-weight: 700">本页参考的视频</p>
+					<ul>
+						<li>抖音 ·「人生作弊器：知行合一」（#王阳明 #知行合一 #心学 #潜意识）：<a href="https://v.douyin.com/SNflHZaDg_w/" rel="noopener noreferrer" target="_blank">https://v.douyin.com/SNflHZaDg_w/</a></li>
+					</ul>
+					<p style="margin: 14px 0 6px; color: var(--ink-2); font-weight: 700">延伸阅读</p>
+					<ul>
+						<li>陈来《有无之境——王阳明哲学的精神》</li>
+						<li>杜维明《青年王阳明：行动中的儒家思想》</li>
+						<li>冈田武彦《王阳明大传：知行合一的心学智慧》</li>
+					</ul>
+					<p class="xf-note" style="margin: 14px 0 0">
+						本页的「潜意识操作系统」是把心学与现代习惯科学对照的通俗讲法，属解释性框架，不是学术定论；
+						5% / 95% 与模拟器曲线都是示意。原典引文以中华书局《传习录》通行本为准。
+					</p>
+				</div>
+			</section>
+
+			<a class="xf-next" href="/jingjie/">
+				<span>
+					<span class="k">心法阁 · 其二</span>
+					<span class="t">内心境界 · 十重可自评的心境</span>
+				</span>
+				<span class="arrow" aria-hidden="true">→</span>
+			</a>
+
+			<p class="foot-note" style="color: var(--ink-3); font-size: 13px; text-align: center; margin: 26px 0 0">
+				心法阁不产生训练记录 · 勾选与参数只存本机浏览器
+			</p>
+		</main>
+
+		<script type="module" src="/assets/js/zhixing/page.js"></script>
+	</body>
+</html>

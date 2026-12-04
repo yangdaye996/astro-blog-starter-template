@@ -38,6 +38,19 @@
 	--m-meditation: #0ca678;
 	--m-meditation-soft: #e2f5ee;
 
+	/* 心法阁（ADR-0017）：两篇内容页共用「墨金」语汇，刻意不进六色光谱。
+	   金 = 知行（行动、古卷、印章），墨 = 心境（深潭、夜山、不动）。
+	   --x-gold 对白底 4.7:1，可做正文与控件；亮金只走渐变与装饰，不做小字。 */
+	--x-ink: #23283d;
+	--x-ink-2: #3a4160;
+	--x-ink-soft: #e8ebf4;
+	--x-gold: #9c6b12;
+	--x-gold-bright: #e0a92e;
+	--x-gold-soft: #f8f0dd;
+	--x-seal: #9e3b2e;
+	--x-paper: #fbf7ee;
+	--x-line: #e6dcc6;
+
 	/* 语义色：严格只做状态反馈，不做装饰 */
 	--good: #2b8a3e;
 	--good-soft: #e3f5e8;
@@ -88,6 +101,8 @@
 .mod-span { --mod: var(--m-span); --mod-soft: var(--m-span-soft); }
 .mod-meditation { --mod: var(--m-meditation); --mod-soft: var(--m-meditation-soft); }
 .mod-stats { --mod: var(--accent); --mod-soft: var(--accent-soft); }
+.mod-zhixing { --mod: var(--x-gold); --mod-soft: var(--x-gold-soft); }
+.mod-jingjie { --mod: var(--x-ink-2); --mod-soft: var(--x-ink-soft); }
 
 * {
 	box-sizing: border-box;
@@ -238,6 +253,15 @@ a {
 	color: var(--mod, var(--accent));
 	background: var(--mod-soft, var(--accent-soft));
 	font-weight: 700;
+}
+
+/* 心法阁与训练场在导航里的分组界（ADR-0017） */
+.nav-sep {
+	flex: none;
+	width: 1px;
+	height: 18px;
+	margin: 0 7px;
+	background: var(--line-strong);
 }
 
 /* 全局静音开关：一个按钮关掉全站所有声音 */
@@ -966,6 +990,1153 @@ html.no-js .js-warn {
 	.nav-links a,
 	.sound-toggle,
 	.today-dots .td {
+		transition: none;
+	}
+}
+
+/* ============================================================
+   心法阁共享组件（ADR-0017）
+   两篇内容页（知行合一 / 内心境界）共用的阅读语汇：
+   宣纸面、绢边、墨面板、金线、引文、对照、步骤、勾选清单。
+   页面专属样式仍写在各页 <style>。
+   ============================================================ */
+
+/* ---------- 英雄区：宣纸 + 漂移金晕 ---------- */
+
+.xf-hero {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid var(--x-line);
+	border-radius: var(--radius);
+	background: var(--x-paper);
+	box-shadow: var(--shadow);
+	padding: 38px 32px 32px;
+	margin: 22px 0 0;
+}
+
+.xf-hero::before,
+.xf-hero::after {
+	content: "";
+	position: absolute;
+	width: 460px;
+	height: 460px;
+	border-radius: 50%;
+	filter: blur(64px);
+	opacity: 0.42;
+	pointer-events: none;
+}
+
+.xf-hero::before {
+	background: radial-gradient(circle, var(--x-gold-bright), transparent 68%);
+	top: -210px;
+	left: -130px;
+	animation: xf-drift-a 24s ease-in-out infinite alternate;
+}
+
+.xf-hero::after {
+	background: radial-gradient(circle, var(--x-seal), transparent 70%);
+	bottom: -240px;
+	right: -120px;
+	opacity: 0.24;
+	animation: xf-drift-b 30s ease-in-out infinite alternate;
+}
+
+@keyframes xf-drift-a {
+	from { transform: translate(0, 0) scale(1); }
+	to { transform: translate(130px, 70px) scale(1.22); }
+}
+
+@keyframes xf-drift-b {
+	from { transform: translate(0, 0) scale(1.1); }
+	to { transform: translate(-120px, -60px) scale(0.88); }
+}
+
+.xf-hero-inner {
+	position: relative;
+	z-index: 1;
+}
+
+.xf-kicker {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12.5px;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	color: var(--x-gold);
+	margin: 0 0 12px;
+}
+
+.xf-kicker::before {
+	content: "";
+	width: 22px;
+	height: 2px;
+	background: currentColor;
+}
+
+.xf-hero h1 {
+	margin: 0 0 12px;
+	font-size: clamp(34px, 6vw, 52px);
+	font-weight: 900;
+	line-height: 1.14;
+	letter-spacing: 0.04em;
+	color: var(--x-ink);
+}
+
+.xf-lede {
+	margin: 0 0 18px;
+	font-size: clamp(16px, 2.2vw, 19px);
+	line-height: 1.7;
+	color: var(--ink-2);
+	max-width: 32em;
+}
+
+.xf-lede strong {
+	color: var(--x-ink);
+	font-weight: 800;
+}
+
+.xf-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 20px;
+	padding: 0;
+	list-style: none;
+}
+
+.xf-chip {
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--x-gold);
+	background: rgb(255 255 255 / 0.7);
+	border: 1px solid var(--x-line);
+	border-radius: 999px;
+	padding: 3px 12px;
+	white-space: nowrap;
+}
+
+.xf-hero-cta {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+/* 金线：心法阁自己的签名分隔，替代六色光谱条 */
+.xf-rule {
+	height: 3px;
+	border-radius: 999px;
+	margin: 18px 0 4px;
+	background: linear-gradient(
+		90deg,
+		var(--x-seal) 0%,
+		var(--x-gold-bright) 42%,
+		var(--x-gold) 62%,
+		var(--x-ink-2) 100%
+	);
+}
+
+/* ---------- 章节 ---------- */
+
+.xf-sec {
+	margin: 40px 0 0;
+}
+
+.xf-sec-head {
+	display: flex;
+	align-items: baseline;
+	gap: 12px;
+	margin: 0 0 6px;
+}
+
+.xf-sec-head .idx {
+	font-family: var(--font-num);
+	font-variant-numeric: tabular-nums;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	color: var(--x-gold);
+	border: 1px solid var(--x-line);
+	background: var(--x-gold-soft);
+	border-radius: 6px;
+	padding: 1px 7px;
+	flex: none;
+}
+
+.xf-sec-head h2 {
+	margin: 0;
+	font-size: clamp(21px, 3vw, 26px);
+	font-weight: 800;
+	letter-spacing: 0.02em;
+	color: var(--x-ink);
+}
+
+.xf-sec-head .aside {
+	margin-left: auto;
+	font-size: 13px;
+	color: var(--ink-3);
+	white-space: nowrap;
+}
+
+.xf-sec > .sub {
+	margin: 0 0 16px;
+	color: var(--ink-2);
+	font-size: 15px;
+	max-width: 46em;
+}
+
+/* ---------- 纸面卡与墨面板 ---------- */
+
+.xf-card {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 22px 24px;
+	margin: 16px 0;
+}
+
+.xf-card.paper {
+	background: var(--x-paper);
+	border-color: var(--x-line);
+}
+
+.xf-card h3 {
+	margin: 0 0 10px;
+	font-size: 17px;
+	font-weight: 800;
+	color: var(--x-ink);
+}
+
+.xf-panel {
+	background:
+		radial-gradient(120% 90% at 12% 0%, rgb(224 169 46 / 0.16), transparent 60%),
+		linear-gradient(160deg, var(--x-ink) 0%, #1a1e30 100%);
+	border: 1px solid #2f3550;
+	border-radius: var(--radius);
+	color: #e8eaf2;
+	padding: 22px 24px;
+	margin: 16px 0;
+	box-shadow: var(--shadow-lift);
+}
+
+.xf-panel h3 {
+	margin: 0 0 10px;
+	font-size: 17px;
+	font-weight: 800;
+	color: var(--x-gold-bright);
+}
+
+.xf-panel p {
+	color: #c3c8dc;
+}
+
+.xf-grid2 {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+}
+
+@media (max-width: 720px) {
+	.xf-grid2 {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ---------- 正文排版 ---------- */
+
+.xf-prose {
+	font-size: 15.5px;
+	line-height: 1.85;
+	color: var(--ink-2);
+}
+
+.xf-prose p {
+	margin: 0 0 12px;
+}
+
+.xf-prose p:last-child {
+	margin-bottom: 0;
+}
+
+.xf-prose strong {
+	color: var(--x-ink);
+	font-weight: 700;
+}
+
+.xf-prose ul {
+	margin: 0 0 12px;
+	padding-left: 1.2em;
+}
+
+.xf-prose li {
+	margin-bottom: 6px;
+}
+
+.xf-prose a {
+	color: var(--x-gold);
+	font-weight: 600;
+}
+
+/* ---------- 引文：竖金线 + 出处 ---------- */
+
+.xf-quote {
+	margin: 0;
+	padding: 4px 0 4px 18px;
+	border-left: 3px solid var(--x-gold-bright);
+}
+
+.xf-quote .q {
+	margin: 0;
+	font-size: clamp(17px, 2.4vw, 20px);
+	font-weight: 700;
+	line-height: 1.7;
+	letter-spacing: 0.03em;
+	color: var(--x-ink);
+}
+
+.xf-quote .src {
+	margin: 8px 0 0;
+	font-size: 12.5px;
+	color: var(--ink-3);
+	letter-spacing: 0.04em;
+}
+
+.xf-quote details {
+	margin-top: 10px;
+}
+
+.xf-quote summary {
+	cursor: pointer;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: var(--x-gold);
+	list-style: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.xf-quote summary::-webkit-details-marker {
+	display: none;
+}
+
+.xf-quote summary::before {
+	content: "＋";
+	font-family: var(--font-num);
+	font-size: 13px;
+}
+
+.xf-quote details[open] summary::before {
+	content: "－";
+}
+
+.xf-quote details .a {
+	margin: 10px 0 0;
+	font-size: 14.5px;
+	line-height: 1.8;
+	color: var(--ink-2);
+}
+
+/* ---------- 误解 / 本意 对照 ---------- */
+
+.xf-contrast {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	overflow: hidden;
+	background: var(--surface);
+	box-shadow: var(--shadow);
+}
+
+.xf-contrast > div {
+	padding: 20px 22px;
+}
+
+.xf-contrast .wrong {
+	background: var(--surface-2);
+	border-right: 1px solid var(--line);
+}
+
+.xf-contrast .right {
+	background: var(--x-paper);
+}
+
+.xf-contrast h3 {
+	margin: 0 0 12px;
+	font-size: 14px;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.xf-contrast .wrong h3 {
+	color: var(--ink-3);
+}
+
+.xf-contrast .right h3 {
+	color: var(--x-gold);
+}
+
+.xf-contrast ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.xf-contrast li {
+	font-size: 14.5px;
+	line-height: 1.7;
+	padding: 9px 0 9px 22px;
+	position: relative;
+	border-top: 1px dashed var(--line);
+	color: var(--ink-2);
+}
+
+.xf-contrast li:first-child {
+	border-top: none;
+}
+
+.xf-contrast .wrong li::before {
+	content: "✕";
+	position: absolute;
+	left: 0;
+	top: 9px;
+	color: var(--ink-3);
+	font-size: 12px;
+}
+
+.xf-contrast .right li::before {
+	content: "✓";
+	position: absolute;
+	left: 0;
+	top: 9px;
+	color: var(--x-gold);
+	font-weight: 700;
+	font-size: 13px;
+}
+
+.xf-contrast .right li {
+	color: var(--x-ink);
+}
+
+@media (max-width: 720px) {
+	.xf-contrast {
+		grid-template-columns: 1fr;
+	}
+	.xf-contrast .wrong {
+		border-right: none;
+		border-bottom: 1px solid var(--line);
+	}
+}
+
+/* ---------- 编号步骤 ---------- */
+
+.xf-steps {
+	list-style: none;
+	margin: 16px 0;
+	padding: 0;
+	counter-reset: xfstep;
+}
+
+.xf-step {
+	position: relative;
+	display: grid;
+	grid-template-columns: 46px 1fr;
+	gap: 16px;
+	padding: 18px 0;
+	border-top: 1px solid var(--line);
+}
+
+.xf-step:first-child {
+	border-top: none;
+}
+
+.xf-step .n {
+	width: 46px;
+	height: 46px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-family: var(--font-num);
+	font-size: 19px;
+	font-weight: 700;
+	color: var(--x-gold);
+	background: var(--x-gold-soft);
+	border: 1px solid var(--x-line);
+	transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.xf-step.done .n {
+	background: var(--x-gold);
+	border-color: transparent;
+	color: #fff;
+	transform: scale(1.04);
+}
+
+.xf-step h3 {
+	margin: 0 0 4px;
+	font-size: 17.5px;
+	font-weight: 800;
+	color: var(--x-ink);
+	letter-spacing: 0.03em;
+}
+
+.xf-step .desc {
+	margin: 0 0 8px;
+	font-size: 14.5px;
+	line-height: 1.75;
+	color: var(--ink-2);
+}
+
+.xf-step .today {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.7;
+	color: var(--x-ink);
+	background: var(--x-paper);
+	border: 1px dashed var(--x-line);
+	border-radius: var(--radius-s);
+	padding: 9px 13px;
+}
+
+.xf-step .today b {
+	color: var(--x-gold);
+	font-weight: 700;
+}
+
+/* ---------- 勾选清单 ---------- */
+
+.xf-check {
+	list-style: none;
+	margin: 12px 0 0;
+	padding: 0;
+}
+
+.xf-check li {
+	border-top: 1px solid var(--line);
+}
+
+.xf-check li:first-child {
+	border-top: none;
+}
+
+.xf-check label {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 12px 4px;
+	cursor: pointer;
+	font-size: 14.5px;
+	line-height: 1.7;
+	color: var(--ink-2);
+	transition: color 0.15s;
+}
+
+.xf-check label:hover {
+	color: var(--x-ink);
+}
+
+.xf-check input {
+	appearance: none;
+	-webkit-appearance: none;
+	flex: none;
+	width: 21px;
+	height: 21px;
+	margin: 2px 0 0;
+	border: 1.5px solid var(--line-strong);
+	border-radius: 6px;
+	background: var(--surface);
+	cursor: pointer;
+	position: relative;
+	transition: background 0.15s, border-color 0.15s;
+}
+
+.xf-check input:hover {
+	border-color: var(--x-gold);
+}
+
+.xf-check input:checked {
+	background: var(--x-gold);
+	border-color: var(--x-gold);
+}
+
+.xf-check input:checked::after {
+	content: "";
+	position: absolute;
+	left: 6px;
+	top: 2px;
+	width: 5px;
+	height: 10px;
+	border: solid #fff;
+	border-width: 0 2px 2px 0;
+	transform: rotate(42deg);
+}
+
+.xf-check input:checked + .txt {
+	color: var(--ink-3);
+	text-decoration: line-through;
+	text-decoration-color: var(--x-line);
+}
+
+.xf-check .txt {
+	flex: 1;
+}
+
+.xf-check .day {
+	font-family: var(--font-num);
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+	color: var(--x-gold);
+	margin-right: 8px;
+}
+
+/* 进度环 + 计数 */
+.xf-progress {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 4px 0 0;
+}
+
+.xf-ring {
+	width: 56px;
+	height: 56px;
+	flex: none;
+	transform: rotate(-90deg);
+}
+
+.xf-ring .bg {
+	stroke: var(--surface-2);
+}
+
+.xf-ring .fg {
+	stroke: var(--x-gold);
+	stroke-linecap: round;
+	transition: stroke-dashoffset 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.xf-progress .pnum {
+	font-family: var(--font-num);
+	font-variant-numeric: tabular-nums;
+	font-size: 26px;
+	font-weight: 700;
+	color: var(--x-ink);
+	line-height: 1.1;
+}
+
+.xf-progress .plabel {
+	font-size: 13px;
+	color: var(--ink-3);
+}
+
+/* ---------- 控件区：滑块 / 开关 / 读数 ---------- */
+
+.xf-ctl {
+	display: grid;
+	gap: 14px;
+}
+
+.xf-ctl-row {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: center;
+	gap: 4px 12px;
+}
+
+.xf-ctl-row .lab {
+	font-size: 13.5px;
+	font-weight: 600;
+	color: var(--ink-2);
+	grid-column: 1;
+}
+
+.xf-ctl-row .val {
+	font-family: var(--font-num);
+	font-variant-numeric: tabular-nums;
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--x-gold);
+	grid-column: 2;
+	text-align: right;
+	min-width: 52px;
+}
+
+.xf-ctl-row input[type="range"] {
+	grid-column: 1 / -1;
+}
+
+.xf-range {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 100%;
+	height: 20px;
+	background: transparent;
+	cursor: pointer;
+	margin: 0;
+}
+
+.xf-range::-webkit-slider-runnable-track {
+	height: 5px;
+	border-radius: 999px;
+	background: linear-gradient(
+		90deg,
+		var(--x-gold) 0 var(--fill, 50%),
+		var(--surface-2) var(--fill, 50%) 100%
+	);
+}
+
+.xf-range::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 17px;
+	height: 17px;
+	margin-top: -6px;
+	border-radius: 50%;
+	background: var(--surface);
+	border: 2.5px solid var(--x-gold);
+	box-shadow: 0 2px 6px rgb(35 40 61 / 0.22);
+	transition: transform 0.12s;
+}
+
+.xf-range:hover::-webkit-slider-thumb {
+	transform: scale(1.14);
+}
+
+.xf-range:active::-webkit-slider-thumb {
+	transform: scale(0.96);
+}
+
+.xf-range::-moz-range-track {
+	height: 5px;
+	border-radius: 999px;
+	background: var(--surface-2);
+}
+
+.xf-range::-moz-range-progress {
+	height: 5px;
+	border-radius: 999px;
+	background: var(--x-gold);
+}
+
+.xf-range::-moz-range-thumb {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--surface);
+	border: 2.5px solid var(--x-gold);
+	box-shadow: 0 2px 6px rgb(35 40 61 / 0.22);
+}
+
+/* 墨面板里的滑块反色 */
+.xf-panel .xf-ctl-row .lab {
+	color: #c3c8dc;
+}
+
+.xf-panel .xf-ctl-row .val {
+	color: var(--x-gold-bright);
+}
+
+.xf-panel .xf-range::-webkit-slider-runnable-track {
+	background: linear-gradient(
+		90deg,
+		var(--x-gold-bright) 0 var(--fill, 50%),
+		rgb(255 255 255 / 0.14) var(--fill, 50%) 100%
+	);
+}
+
+.xf-panel .xf-range::-webkit-slider-thumb {
+	background: var(--x-ink);
+	border-color: var(--x-gold-bright);
+}
+
+.xf-panel .xf-range::-moz-range-track {
+	background: rgb(255 255 255 / 0.14);
+}
+
+.xf-panel .xf-range::-moz-range-progress {
+	background: var(--x-gold-bright);
+}
+
+.xf-panel .xf-range::-moz-range-thumb {
+	background: var(--x-ink);
+	border-color: var(--x-gold-bright);
+}
+
+/* 开关 */
+.xf-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: var(--ink-2);
+	cursor: pointer;
+}
+
+.xf-switch input {
+	appearance: none;
+	-webkit-appearance: none;
+	flex: none;
+	width: 40px;
+	height: 22px;
+	margin: 0;
+	border-radius: 999px;
+	background: var(--line-strong);
+	position: relative;
+	cursor: pointer;
+	transition: background 0.18s;
+}
+
+.xf-switch input::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--surface);
+	box-shadow: 0 1px 3px rgb(35 40 61 / 0.3);
+	transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.xf-switch input:checked {
+	background: var(--x-gold);
+}
+
+.xf-switch input:checked::after {
+	transform: translateX(18px);
+}
+
+.xf-panel .xf-switch {
+	color: #c3c8dc;
+}
+
+.xf-panel .xf-switch input {
+	background: rgb(255 255 255 / 0.2);
+}
+
+.xf-panel .xf-switch input:checked {
+	background: var(--x-gold-bright);
+}
+
+/* 下拉 */
+.xf-select {
+	font: inherit;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: var(--x-ink);
+	background: var(--surface);
+	border: 1px solid var(--line-strong);
+	border-radius: 8px;
+	padding: 6px 10px;
+	cursor: pointer;
+}
+
+.xf-panel .xf-select {
+	background: rgb(255 255 255 / 0.08);
+	border-color: rgb(255 255 255 / 0.22);
+	color: #e8eaf2;
+}
+
+.xf-panel .xf-select option {
+	color: var(--x-ink);
+	background: var(--surface);
+}
+
+/* 读数：大数字 + 标签 */
+.xf-readout {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10px;
+}
+
+.xf-readout .cell {
+	text-align: center;
+	padding: 12px 6px;
+	border-radius: var(--radius-s);
+	background: rgb(255 255 255 / 0.06);
+	border: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.xf-readout .v {
+	font-family: var(--font-num);
+	font-variant-numeric: tabular-nums;
+	font-size: clamp(26px, 4vw, 34px);
+	font-weight: 700;
+	line-height: 1.1;
+	color: var(--x-gold-bright);
+}
+
+.xf-readout .v.seal {
+	color: #e8907f;
+}
+
+.xf-readout .v.cool {
+	color: #9fb0e8;
+}
+
+.xf-readout .l {
+	font-size: 12px;
+	color: #a7aec6;
+	margin-top: 3px;
+}
+
+/* 小按钮：控件区里的动作 */
+.xf-btn {
+	font: inherit;
+	font-size: 13.5px;
+	font-weight: 700;
+	padding: 8px 15px;
+	border-radius: 9px;
+	border: 1px solid var(--x-line);
+	background: var(--surface);
+	color: var(--x-gold);
+	cursor: pointer;
+	transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.xf-btn:hover {
+	background: var(--x-gold-soft);
+	border-color: var(--x-gold);
+	transform: translateY(-1px);
+}
+
+.xf-btn:active {
+	transform: translateY(1px);
+}
+
+.xf-btn.solid {
+	background: var(--x-gold);
+	border-color: transparent;
+	color: #fff;
+}
+
+.xf-btn.solid:hover {
+	background: #855a0d;
+}
+
+.xf-panel .xf-btn {
+	background: rgb(255 255 255 / 0.08);
+	border-color: rgb(255 255 255 / 0.2);
+	color: var(--x-gold-bright);
+}
+
+.xf-panel .xf-btn:hover {
+	background: rgb(224 169 46 / 0.2);
+	border-color: var(--x-gold-bright);
+}
+
+.xf-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+/* ---------- 表格 ---------- */
+
+.xf-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14.5px;
+}
+
+.xf-table th,
+.xf-table td {
+	text-align: left;
+	padding: 11px 12px;
+	border-bottom: 1px solid var(--line);
+	vertical-align: top;
+	line-height: 1.7;
+}
+
+.xf-table th {
+	font-size: 12.5px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	color: var(--ink-3);
+	background: var(--surface-2);
+	border-bottom: 1px solid var(--line-strong);
+}
+
+.xf-table tr:last-child td {
+	border-bottom: none;
+}
+
+.xf-table td:first-child {
+	font-weight: 700;
+	color: var(--x-ink);
+	white-space: nowrap;
+}
+
+.xf-table a {
+	color: var(--x-gold);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.xf-table a:hover {
+	text-decoration: underline;
+}
+
+.xf-table-wrap {
+	overflow-x: auto;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--surface);
+	box-shadow: var(--shadow);
+}
+
+/* ---------- 内部滚动区：滚动条走心法自己的色 ---------- */
+
+.xf-scroll {
+	overflow: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--x-gold) var(--x-gold-soft);
+}
+
+.xf-scroll::-webkit-scrollbar {
+	width: 9px;
+	height: 9px;
+}
+
+.xf-scroll::-webkit-scrollbar-track {
+	background: var(--x-gold-soft);
+	border-radius: 999px;
+}
+
+.xf-scroll::-webkit-scrollbar-thumb {
+	background: var(--x-gold);
+	border-radius: 999px;
+	border: 2px solid var(--x-gold-soft);
+}
+
+.xf-scroll::-webkit-scrollbar-thumb:hover {
+	background: var(--x-seal);
+}
+
+.xf-panel .xf-scroll,
+.xf-scroll.on-ink {
+	scrollbar-color: var(--x-gold-bright) rgb(255 255 255 / 0.08);
+}
+
+.xf-scroll.on-ink::-webkit-scrollbar-track {
+	background: rgb(255 255 255 / 0.08);
+}
+
+.xf-scroll.on-ink::-webkit-scrollbar-thumb {
+	background: var(--x-gold-bright);
+	border-color: var(--x-ink);
+}
+
+/* ---------- 出处 / 脚注 / 下一篇 ---------- */
+
+.xf-src {
+	font-size: 13.5px;
+	line-height: 1.85;
+	color: var(--ink-3);
+}
+
+.xf-src ul {
+	margin: 8px 0 0;
+	padding-left: 1.2em;
+}
+
+.xf-src a {
+	color: var(--x-gold);
+	word-break: break-all;
+}
+
+.xf-note {
+	font-size: 13px;
+	line-height: 1.75;
+	color: var(--ink-3);
+	background: var(--surface-2);
+	border-left: 3px solid var(--line-strong);
+	border-radius: 0 var(--radius-s) var(--radius-s) 0;
+	padding: 11px 15px;
+	margin: 14px 0;
+}
+
+.xf-next {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	background: var(--x-paper);
+	border: 1px solid var(--x-line);
+	border-radius: var(--radius);
+	padding: 20px 24px;
+	margin: 34px 0 0;
+	text-decoration: none;
+	color: var(--x-ink);
+	transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.xf-next:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--shadow-lift);
+}
+
+.xf-next .k {
+	font-size: 12.5px;
+	letter-spacing: 0.14em;
+	color: var(--x-gold);
+	font-weight: 700;
+}
+
+.xf-next .t {
+	font-size: 20px;
+	font-weight: 800;
+	margin-top: 2px;
+}
+
+.xf-next .arrow {
+	font-family: var(--font-num);
+	font-size: 26px;
+	color: var(--x-gold);
+}
+
+/* ---------- 滚动揭示：JS 只给首屏以下的元素加 .pre，脚本失效全文仍可读 ---------- */
+
+.xf-reveal {
+	transition:
+		opacity 0.6s cubic-bezier(0.2, 0.7, 0.3, 1),
+		transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.xf-reveal.pre {
+	opacity: 0;
+	transform: translateY(20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.xf-hero::before,
+	.xf-hero::after {
+		animation: none;
+	}
+	.xf-reveal {
+		transition: none;
+	}
+	.xf-reveal.pre {
+		opacity: 1;
+		transform: none;
+	}
+	.xf-step .n,
+	.xf-check input,
+	.xf-switch input,
+	.xf-switch input::after,
+	.xf-range::-webkit-slider-thumb,
+	.xf-btn,
+	.xf-next,
+	.xf-ring .fg {
 		transition: none;
 	}
 }

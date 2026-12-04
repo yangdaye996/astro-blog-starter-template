@@ -1,0 +1,1363 @@
+<!doctype html>
+<html class="no-js" lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>内心境界 · 心法阁 · 心智训练站</title>
+		<meta name="description" content="内心强大到可怕的十种境界：不解释、不期待、接受一切、延迟满足、孤独力、专注力、钝感力、极致自律、空杯心态、死磕精神。可自评、可对照、可刻意练习，每一重都对应本站一个训练场。" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="/assets/css/base.css" />
+		<script>
+			document.documentElement.classList.remove('no-js');
+		</script>
+		<style>
+			/* ---------- 内心境界页专属 ---------- */
+			.jj-hero {
+				padding-bottom: 0;
+				background: linear-gradient(180deg, #fdfaf3 0%, var(--x-paper) 58%, #f3ead8 100%);
+			}
+			.jj-hero .xf-hero-inner {
+				padding-bottom: 26px;
+			}
+			.jj-mountains {
+				display: block;
+				width: calc(100% + 64px);
+				margin: 0 -32px;
+				height: auto;
+				position: relative;
+				z-index: 1;
+				pointer-events: none;
+			}
+			.jj-mountains .layer {
+				will-change: transform;
+			}
+			.jj-sun {
+				position: absolute;
+				right: 60px;
+				top: 44px;
+				width: 92px;
+				height: 92px;
+				border-radius: 50%;
+				background: radial-gradient(circle at 42% 38%, #f6d68a, var(--x-gold-bright) 62%, #c9922a 100%);
+				box-shadow: 0 0 60px 18px rgb(224 169 46 / 0.34);
+				z-index: 0;
+				animation: jj-sun 14s ease-in-out infinite alternate;
+			}
+			@keyframes jj-sun {
+				from { transform: translateY(0) scale(1); }
+				to { transform: translateY(-14px) scale(1.05); }
+			}
+			@media (max-width: 720px) {
+				.jj-sun { width: 62px; height: 62px; right: 22px; top: 26px; }
+				.jj-mountains { width: calc(100% + 40px); margin: 0 -20px; }
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.jj-sun { animation: none; }
+			}
+
+			/* 自评面板 */
+			.jj-assess-head {
+				display: flex;
+				align-items: baseline;
+				gap: 14px;
+				flex-wrap: wrap;
+				margin-bottom: 16px;
+			}
+			.jj-assess-head h3 { margin: 0; }
+			.jj-total {
+				margin-left: auto;
+				display: flex;
+				align-items: baseline;
+				gap: 7px;
+			}
+			.jj-total .n {
+				font-family: var(--font-num);
+				font-variant-numeric: tabular-nums;
+				font-size: 40px;
+				font-weight: 700;
+				color: var(--x-gold-bright);
+				line-height: 1;
+			}
+			.jj-total .u { font-size: 13px; color: #a7aec6; }
+			.jj-assess-grid {
+				display: grid;
+				grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+				gap: 22px;
+				align-items: start;
+			}
+			.jj-chart {
+				background: rgb(255 255 255 / 0.05);
+				border: 1px solid rgb(255 255 255 / 0.1);
+				border-radius: var(--radius-s);
+				padding: 10px;
+			}
+			#jj-radar { display: block; width: 100%; height: auto; }
+			.jj-bars { list-style: none; margin: 0; padding: 6px 4px; }
+			.jj-bars li {
+				display: grid;
+				grid-template-columns: 74px 1fr 30px;
+				align-items: center;
+				gap: 10px;
+				padding: 5px 0;
+				font-size: 13px;
+				color: #c3c8dc;
+			}
+			.jj-bars .track {
+				height: 9px;
+				border-radius: 999px;
+				background: rgb(255 255 255 / 0.1);
+				overflow: hidden;
+			}
+			.jj-bars .fill {
+				display: block;
+				height: 100%;
+				border-radius: 999px;
+				transition: width 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
+			}
+			.jj-bars .v {
+				font-family: var(--font-num);
+				font-variant-numeric: tabular-nums;
+				font-weight: 700;
+				color: var(--x-gold-bright);
+				text-align: right;
+			}
+			.jj-verdict {
+				margin: 14px 0 0;
+				font-size: 13.5px;
+				line-height: 1.7;
+				color: #c3c8dc;
+				border-top: 1px solid rgb(255 255 255 / 0.12);
+				padding-top: 12px;
+			}
+			.jj-verdict b { color: var(--x-gold-bright); }
+			.jj-empty {
+				margin: 0 0 10px;
+				padding: 10px 14px;
+				border: 1.5px dashed rgb(224 169 46 / 0.5);
+				border-radius: var(--radius-s);
+				background: rgb(224 169 46 / 0.1);
+				color: #e6d6ae;
+				font-size: 13px;
+				line-height: 1.65;
+			}
+			.jj-sliders { gap: 9px; }
+			.jj-sliders .xf-ctl-row .lab { font-size: 13px; }
+			.jj-assess-actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+				align-items: center;
+				margin-top: 18px;
+				border-top: 1px solid rgb(255 255 255 / 0.12);
+				padding-top: 15px;
+			}
+			.jj-seg { display: inline-flex; gap: 4px; }
+			.jj-seg button {
+				font: inherit;
+				font-size: 12.5px;
+				font-weight: 700;
+				padding: 6px 13px;
+				border-radius: 8px;
+				border: 1px solid rgb(255 255 255 / 0.2);
+				background: transparent;
+				color: #a7aec6;
+				cursor: pointer;
+				transition: background 0.15s, color 0.15s;
+			}
+			.jj-seg button[aria-pressed="true"] {
+				background: var(--x-gold-bright);
+				border-color: transparent;
+				color: #23283d;
+			}
+			@media (max-width: 860px) {
+				.jj-assess-grid { grid-template-columns: 1fr; }
+			}
+
+			/* 正文 +  sticky 阶梯侧栏 */
+			.jj-layout {
+				display: grid;
+				grid-template-columns: 264px minmax(0, 1fr);
+				gap: 24px;
+				align-items: start;
+				margin-top: 26px;
+			}
+			.jj-rail {
+				position: sticky;
+				top: calc(var(--topbar-h) + 14px);
+				background: var(--surface);
+				border: 1px solid var(--line);
+				border-radius: var(--radius);
+				box-shadow: var(--shadow);
+				padding: 14px;
+				max-height: calc(100vh - var(--topbar-h) - 30px);
+				overflow-y: auto;
+			}
+			.jj-rail h3 {
+				margin: 0 0 4px;
+				font-size: 13px;
+				letter-spacing: 0.1em;
+				color: var(--ink-3);
+				font-weight: 700;
+			}
+			.jj-rail .sum {
+				font-family: var(--font-num);
+				font-variant-numeric: tabular-nums;
+				font-size: 15px;
+				font-weight: 700;
+				color: var(--x-gold);
+				margin: 0 0 10px;
+			}
+			.jj-steps { list-style: none; margin: 0; padding: 0; }
+			.jj-step {
+				display: grid;
+				grid-template-columns: 24px 1fr 26px;
+				align-items: center;
+				gap: 9px;
+				padding: 7px 8px;
+				border-radius: 8px;
+				text-decoration: none;
+				color: var(--ink-2);
+				font-size: 14px;
+				transition: background 0.15s, color 0.15s;
+			}
+			.jj-step:hover { background: var(--surface-2); color: var(--x-ink); }
+			.jj-step[aria-current="true"] {
+				background: var(--x-ink);
+				color: #f2e6c8;
+			}
+			.jj-step .n {
+				font-family: var(--font-num);
+				font-variant-numeric: tabular-nums;
+				font-size: 12.5px;
+				font-weight: 700;
+				color: var(--x-gold);
+				width: 24px;
+				height: 24px;
+				border-radius: 6px;
+				background: var(--x-gold-soft);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+			.jj-step[aria-current="true"] .n {
+				background: var(--x-gold-bright);
+				color: #23283d;
+			}
+			.jj-step .t { font-weight: 600; }
+			.jj-step .s {
+				font-family: var(--font-num);
+				font-variant-numeric: tabular-nums;
+				font-size: 13px;
+				font-weight: 700;
+				text-align: right;
+				color: var(--ink-3);
+			}
+			.jj-step[aria-current="true"] .s { color: var(--x-gold-bright); }
+			.jj-step .bar {
+				grid-column: 2 / -1;
+				height: 4px;
+				border-radius: 999px;
+				background: var(--surface-2);
+				overflow: hidden;
+				margin-top: -2px;
+			}
+			.jj-step[aria-current="true"] .bar { background: rgb(255 255 255 / 0.16); }
+			.jj-step .bar i {
+				display: block;
+				height: 100%;
+				background: var(--x-gold);
+				border-radius: 999px;
+				transition: width 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
+			}
+			.jj-step[aria-current="true"] .bar i { background: var(--x-gold-bright); }
+
+			@media (max-width: 980px) {
+				.jj-layout { grid-template-columns: 1fr; gap: 14px; }
+				.jj-rail {
+					position: sticky;
+					top: var(--topbar-h);
+					z-index: 20;
+					max-height: none;
+					overflow: visible;
+					padding: 10px 12px;
+					display: grid;
+					grid-template-columns: auto 1fr;
+					align-items: center;
+					gap: 10px;
+					background: rgb(255 255 255 / 0.94);
+					backdrop-filter: blur(8px);
+				}
+				.jj-rail h3 { display: none; }
+				.jj-rail .sum { margin: 0; font-size: 13px; white-space: nowrap; }
+				.jj-steps {
+					display: flex;
+					gap: 6px;
+					overflow-x: auto;
+					padding-bottom: 3px;
+					scrollbar-width: thin;
+					scrollbar-color: var(--x-gold) var(--x-gold-soft);
+				}
+				.jj-steps::-webkit-scrollbar { height: 5px; }
+				.jj-steps::-webkit-scrollbar-track { background: var(--x-gold-soft); border-radius: 999px; }
+				.jj-steps::-webkit-scrollbar-thumb { background: var(--x-gold); border-radius: 999px; }
+				.jj-step {
+					display: inline-flex;
+					flex: none;
+					gap: 6px;
+					padding: 5px 10px;
+					border: 1px solid var(--line);
+					font-size: 13px;
+				}
+				.jj-step .bar { display: none; }
+				.jj-step .n { width: 20px; height: 20px; font-size: 11.5px; }
+			}
+
+			/* 每一重详情 */
+			.jj-realm {
+				background: var(--surface);
+				border: 1px solid var(--line);
+				border-radius: var(--radius);
+				box-shadow: var(--shadow);
+				padding: 22px 24px;
+				margin: 0 0 16px;
+				position: relative;
+				overflow: hidden;
+			}
+			.jj-realm::before {
+				content: "";
+				position: absolute;
+				left: 0;
+				top: 0;
+				bottom: 0;
+				width: 4px;
+				background: linear-gradient(180deg, var(--x-gold-bright), var(--x-ink-2));
+			}
+			.jj-realm-head {
+				display: flex;
+				align-items: baseline;
+				gap: 12px;
+				flex-wrap: wrap;
+				margin-bottom: 8px;
+			}
+			.jj-realm-head .no {
+				font-family: var(--font-num);
+				font-variant-numeric: tabular-nums;
+				font-size: 34px;
+				font-weight: 700;
+				color: var(--x-gold);
+				line-height: 1;
+				opacity: 0.85;
+			}
+			.jj-realm-head h3 {
+				margin: 0;
+				font-size: 23px;
+				font-weight: 900;
+				letter-spacing: 0.05em;
+				color: var(--x-ink);
+			}
+			.jj-realm-head .score {
+				margin-left: auto;
+				font-family: var(--font-num);
+				font-variant-numeric: tabular-nums;
+				font-size: 14px;
+				font-weight: 700;
+				color: var(--x-gold);
+				background: var(--x-gold-soft);
+				border: 1px solid var(--x-line);
+				border-radius: 999px;
+				padding: 2px 12px;
+			}
+			.jj-realm .def {
+				margin: 0 0 16px;
+				font-size: 15.5px;
+				line-height: 1.8;
+				color: var(--ink-2);
+			}
+			.jj-signs {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 14px;
+				margin-bottom: 16px;
+			}
+			.jj-signs > div {
+				border-radius: var(--radius-s);
+				padding: 13px 15px;
+			}
+			.jj-signs .yes { background: var(--x-gold-soft); border: 1px solid var(--x-line); }
+			.jj-signs .no { background: var(--surface-2); border: 1px solid var(--line); }
+			.jj-signs h4 {
+				margin: 0 0 8px;
+				font-size: 12.5px;
+				font-weight: 800;
+				letter-spacing: 0.08em;
+			}
+			.jj-signs .yes h4 { color: var(--x-gold); }
+			.jj-signs .no h4 { color: var(--ink-3); }
+			.jj-signs ul { margin: 0; padding-left: 1.1em; font-size: 13.5px; line-height: 1.75; color: var(--ink-2); }
+			.jj-signs li { margin-bottom: 5px; }
+			.jj-signs li:last-child { margin-bottom: 0; }
+			@media (max-width: 640px) {
+				.jj-signs { grid-template-columns: 1fr; }
+			}
+			.jj-drill {
+				display: grid;
+				grid-template-columns: 1fr auto;
+				gap: 12px;
+				align-items: start;
+				background: var(--x-paper);
+				border: 1px dashed var(--x-line);
+				border-radius: var(--radius-s);
+				padding: 13px 15px;
+				margin-bottom: 14px;
+			}
+			.jj-drill .k {
+				font-size: 12px;
+				font-weight: 800;
+				letter-spacing: 0.1em;
+				color: var(--x-gold);
+				margin: 0 0 5px;
+			}
+			.jj-drill .v { margin: 0; font-size: 14.5px; line-height: 1.75; color: var(--x-ink); }
+			.jj-drill label {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				font-size: 12.5px;
+				font-weight: 700;
+				color: var(--ink-2);
+				cursor: pointer;
+				white-space: nowrap;
+			}
+			.jj-drill input {
+				appearance: none;
+				-webkit-appearance: none;
+				width: 20px;
+				height: 20px;
+				margin: 0;
+				border: 1.5px solid var(--line-strong);
+				border-radius: 6px;
+				background: var(--surface);
+				cursor: pointer;
+				position: relative;
+			}
+			.jj-drill input:checked { background: var(--x-gold); border-color: var(--x-gold); }
+			.jj-drill input:checked::after {
+				content: "";
+				position: absolute;
+				left: 6px;
+				top: 2px;
+				width: 5px;
+				height: 10px;
+				border: solid #fff;
+				border-width: 0 2px 2px 0;
+				transform: rotate(42deg);
+			}
+			@media (max-width: 560px) {
+				.jj-drill { grid-template-columns: 1fr; }
+			}
+			.jj-foot {
+				display: flex;
+				gap: 14px;
+				flex-wrap: wrap;
+				align-items: center;
+				font-size: 13px;
+				color: var(--ink-3);
+				border-top: 1px solid var(--line);
+				padding-top: 12px;
+			}
+			.jj-foot .src { flex: 1 1 260px; line-height: 1.7; }
+			.jj-foot a {
+				color: var(--x-gold);
+				font-weight: 700;
+				text-decoration: none;
+				white-space: nowrap;
+			}
+			.jj-foot a:hover { text-decoration: underline; }
+			.jj-selfscore {
+				display: grid;
+				grid-template-columns: auto 1fr auto;
+				align-items: center;
+				gap: 12px;
+				margin-top: 14px;
+				padding-top: 12px;
+				border-top: 1px dashed var(--line);
+			}
+			.jj-selfscore .lab { font-size: 12.5px; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
+			.jj-selfscore .val {
+				font-family: var(--font-num);
+				font-variant-numeric: tabular-nums;
+				font-size: 15px;
+				font-weight: 700;
+				color: var(--x-gold);
+				min-width: 34px;
+				text-align: right;
+			}
+
+			/* 刺激—反应 */
+			.jj-cases { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+			.jj-cases button {
+				font: inherit;
+				font-size: 13.5px;
+				font-weight: 600;
+				padding: 7px 15px;
+				border-radius: 999px;
+				border: 1px solid var(--line);
+				background: var(--surface);
+				color: var(--ink-2);
+				cursor: pointer;
+				transition: background 0.15s, color 0.15s, border-color 0.15s;
+			}
+			.jj-cases button:hover { border-color: var(--x-gold); color: var(--x-ink); }
+			.jj-cases button[aria-pressed="true"] {
+				background: var(--x-ink);
+				border-color: transparent;
+				color: var(--x-gold-bright);
+				font-weight: 700;
+			}
+			.jj-case {
+				background: var(--surface);
+				border: 1px solid var(--line);
+				border-radius: var(--radius);
+				box-shadow: var(--shadow);
+				padding: 20px 22px;
+				margin-bottom: 12px;
+			}
+			.jj-case .stim {
+				font-size: 17px;
+				font-weight: 800;
+				color: var(--x-ink);
+				margin: 0 0 14px;
+			}
+			.jj-case .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+			.jj-case .pair > div { border-radius: var(--radius-s); padding: 13px 15px; font-size: 14px; line-height: 1.75; }
+			.jj-case .low { background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); }
+			.jj-case .high { background: var(--x-gold-soft); border: 1px solid var(--x-line); color: var(--x-ink); }
+			.jj-case .pair h4 { margin: 0 0 7px; font-size: 12px; letter-spacing: 0.08em; font-weight: 800; }
+			.jj-case .low h4 { color: var(--ink-3); }
+			.jj-case .high h4 { color: var(--x-gold); }
+			.jj-case .tag { margin: 14px 0 0; font-size: 13px; color: var(--ink-3); }
+			.jj-case .tag b { color: var(--x-gold); }
+			@media (max-width: 640px) {
+				.jj-case .pair { grid-template-columns: 1fr; }
+			}
+
+			/* 二十一日 */
+			.jj-weeks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+			.jj-weeks .wk {
+				background: var(--surface);
+				border: 1px solid var(--line);
+				border-radius: var(--radius);
+				box-shadow: var(--shadow);
+				padding: 16px 18px;
+			}
+			.jj-weeks h4 {
+				margin: 0 0 4px;
+				font-size: 14.5px;
+				font-weight: 800;
+				color: var(--x-ink);
+			}
+			.jj-weeks .wk > p { margin: 0 0 8px; font-size: 12.5px; color: var(--ink-3); }
+			.jj-weeks .xf-check label { font-size: 13.5px; padding: 9px 2px; }
+			@media (max-width: 860px) {
+				.jj-weeks { grid-template-columns: 1fr; }
+			}
+		</style>
+	</head>
+	<body class="mod-jingjie">
+		<header class="topbar">
+			<nav class="nav" aria-label="主导航">
+				<a class="brand" href="/">
+					<svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+						<circle cx="5" cy="7.5" r="2.7" fill="var(--m-math)" />
+						<circle cx="12" cy="7.5" r="2.7" fill="var(--m-schulte)" />
+						<circle cx="19" cy="7.5" r="2.7" fill="var(--m-span)" />
+						<circle cx="5" cy="16.5" r="2.7" fill="var(--m-nback)" />
+						<circle cx="12" cy="16.5" r="2.7" fill="var(--m-stroop)" />
+						<circle cx="19" cy="16.5" r="2.7" fill="var(--m-meditation)" />
+					</svg>
+					心智训练站
+				</a>
+				<div class="nav-links">
+					<a href="/">首页</a>
+					<a href="/math/">心算</a>
+					<a href="/nback/">N-back</a>
+					<a href="/schulte/">舒尔特</a>
+					<a href="/stroop/">色词</a>
+					<a href="/span/">序列</a>
+					<a href="/meditation/">冥想</a>
+					<a href="/stats/">统计</a>
+					<span class="nav-sep" aria-hidden="true"></span>
+					<a href="/zhixing/">知行</a>
+					<a href="/jingjie/" aria-current="page">心境</a>
+				</div>
+				<button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true">
+					<svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16.5 8.5a5 5 0 0 1 0 7" /><path d="M19 6a8.5 8.5 0 0 1 0 12" />
+					</svg>
+					<svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M17 9l4 6M21 9l-4 6" />
+					</svg>
+				</button>
+			</nav>
+		</header>
+
+		<main class="container wide">
+			<!-- 英雄区：十重山峦 -->
+			<section class="xf-hero jj-hero">
+				<span class="jj-sun" aria-hidden="true"></span>
+				<div class="xf-hero-inner">
+					<p class="xf-kicker">心法阁 · 其二</p>
+					<h1>内心境界</h1>
+					<p class="xf-lede">
+						强大不是能忍，不是厚脸皮，也不是假装淡定。<br />
+						是<strong>看世界的方式换了</strong>——底层逻辑换了，能量状态换了。
+					</p>
+					<ul class="xf-chips">
+						<li class="xf-chip">十重 · 可自评</li>
+						<li class="xf-chip">每一重都有可观察信号</li>
+						<li class="xf-chip">每一重都配一个练法</li>
+						<li class="xf-chip">与本站训练场一一对应</li>
+					</ul>
+					<div class="xf-hero-cta">
+						<a class="btn" href="#assess">先给自己打个分</a>
+						<a class="btn ghost" href="#realms">读十重详解</a>
+					</div>
+				</div>
+				<svg class="jj-mountains" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+					<defs>
+						<linearGradient id="jj-m1" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0%" stop-color="#ecdcb4" /><stop offset="100%" stop-color="#e2cda0" />
+						</linearGradient>
+						<linearGradient id="jj-m2" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0%" stop-color="#d3b478" /><stop offset="100%" stop-color="#bd9c5e" />
+						</linearGradient>
+						<linearGradient id="jj-m3" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0%" stop-color="#7d7a94" /><stop offset="100%" stop-color="#5d5c78" />
+						</linearGradient>
+						<linearGradient id="jj-m4" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0%" stop-color="#3a4160" /><stop offset="100%" stop-color="#23283d" />
+						</linearGradient>
+					</defs>
+					<g class="layer" data-depth="0.05">
+						<path fill="url(#jj-m1)" d="M0 210 L110 150 L205 188 L330 108 L450 172 L565 126 L700 184 L825 132 L950 178 L1080 138 L1200 192 L1200 300 L0 300 Z" />
+					</g>
+					<g class="layer" data-depth="0.11">
+						<path fill="url(#jj-m2)" d="M0 240 L100 198 L225 232 L345 176 L470 226 L600 190 L740 236 L880 196 L1010 232 L1130 200 L1200 228 L1200 300 L0 300 Z" />
+						<rect x="0" y="238" width="1200" height="16" fill="rgb(255 255 255 / 0.22)" />
+					</g>
+					<g class="layer" data-depth="0.19">
+						<path fill="url(#jj-m3)" d="M0 266 L140 236 L280 264 L420 226 L560 260 L700 232 L840 266 L980 236 L1120 264 L1200 246 L1200 300 L0 300 Z" />
+						<rect x="0" y="264" width="1200" height="12" fill="rgb(255 255 255 / 0.14)" />
+					</g>
+					<g class="layer" data-depth="0.28">
+						<path fill="url(#jj-m4)" d="M0 288 L160 272 L320 290 L480 268 L640 288 L800 270 L960 290 L1120 274 L1200 284 L1200 300 L0 300 Z" />
+					</g>
+				</svg>
+			</section>
+			<div class="xf-rule" aria-hidden="true"></div>
+
+			<div class="js-warn">
+				自评图谱、阶梯定位与勾选进度需要 JavaScript。十重详解、对照与练法不依赖脚本，照常可读。
+			</div>
+
+			<!-- 澄清 -->
+			<section class="xf-sec xf-reveal" id="clarify">
+				<div class="xf-card paper">
+					<h3>先说清楚：十重不是等级</h3>
+					<div class="xf-prose">
+						<p>
+							这十种心境<strong>不是通关阶梯</strong>，不存在「我在第七层、你在第三层」。它们是十个可以各自独立练的维度：
+							有人专注力极强却做不到不解释，有人极能独处却延迟满足很差。都正常。
+						</p>
+						<p>
+							所以本页的自评不是给你定级，是给你<strong>找短板</strong>。分数低的那一两重，就是你接下来二十一天该磨的地方。
+							分数高的那几重，是你已经长出来的本事——别浪费，用它去带弱的那几重。
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- 自评面板 -->
+			<section class="xf-sec xf-reveal" id="assess">
+				<div class="xf-sec-head">
+					<span class="idx">评</span>
+					<h2>十重自评</h2>
+					<span class="aside">0 = 完全没有 · 5 = 已是本能</span>
+				</div>
+				<p class="sub">凭最近一个月的真实反应打分，不是凭你希望的样子。滑块一动，图谱、侧栏与每一重的分数同步更新。</p>
+
+				<div class="xf-panel jj-assess">
+					<div class="jj-assess-head">
+						<h3>我的境界图谱</h3>
+						<div class="jj-total">
+							<span class="n num" id="jj-total">0</span>
+							<span class="u">/ 50 分 · 均 <span id="jj-avg">0.0</span></span>
+						</div>
+					</div>
+
+					<p class="jj-empty" id="jj-empty">
+						还没打分。拖动右侧滑块给自己评一遍，或点下面「填入示例」先看看图谱长什么样。
+					</p>
+
+					<div class="jj-assess-grid">
+						<div class="jj-chart">
+							<svg id="jj-radar" viewBox="0 0 400 360" role="img" aria-label="十重境界雷达图，十个轴分别为不解释、不期待、接受一切、延迟满足、孤独力、专注力、钝感力、极致自律、空杯心态、死磕精神"></svg>
+							<ul class="jj-bars" id="jj-bars" hidden></ul>
+						</div>
+						<div class="xf-ctl jj-sliders" id="jj-sliders"></div>
+					</div>
+
+					<p class="jj-verdict" id="jj-verdict">打完分这里会给一句判词，指出最该先磨的那一重。</p>
+
+					<div class="jj-assess-actions">
+						<div class="jj-seg" id="jj-view" role="group" aria-label="图谱视图">
+							<button type="button" data-value="radar" aria-pressed="true">雷达</button>
+							<button type="button" data-value="bars" aria-pressed="false">条形</button>
+						</div>
+						<label class="xf-switch" style="color: #a7aec6">
+							<span style="font-size: 12.5px">阅读顺序</span>
+							<select class="xf-select" id="jj-sort" aria-label="阅读顺序">
+								<option value="order">境界序</option>
+								<option value="weak">先弱后强</option>
+								<option value="strong">先强后弱</option>
+							</select>
+						</label>
+						<button class="xf-btn" type="button" id="jj-sample">填入示例</button>
+						<button class="xf-btn" type="button" id="jj-reset">重置</button>
+						<button class="xf-btn" type="button" id="jj-export">导出 JSON</button>
+						<button class="xf-btn" type="button" id="jj-svg">导出 SVG</button>
+					</div>
+				</div>
+			</section>
+
+			<!-- 十重详解 + 阶梯侧栏 -->
+			<div class="jj-layout" id="realms">
+				<aside class="jj-rail xf-scroll" aria-label="十重阶梯导航">
+					<h3>拾级而上</h3>
+					<p class="sum"><span id="jj-rail-sum">0</span> / 50</p>
+					<div class="jj-steps" id="jj-steps-nav"></div>
+				</aside>
+
+				<div id="jj-realm-stack">
+					<section class="jj-realm xf-reveal" id="jj-1">
+						<div class="jj-realm-head">
+							<span class="no num">01</span>
+							<h3>不解释</h3>
+							<span class="score num" data-score="1">0 / 5</span>
+						</div>
+						<p class="def">把解释的力气省下来做事。理解你的人不需要你解释，不理解你的人解释了也没用——真正让质疑消失的是结果，不是措辞。</p>
+						<div class="jj-signs">
+							<div class="yes">
+								<h4>到了的样子</h4>
+								<ul>
+									<li>被误会时先问「这事需要谁知道才能推进」，而不是「我要怎么说清」</li>
+									<li>说完事实就停，不追加第二遍第三遍</li>
+									<li>别人贴标签，你不接也不撕，继续做手上的事</li>
+								</ul>
+							</div>
+							<div class="no">
+								<h4>还没到的样子</h4>
+								<ul>
+									<li>一句话在心里排练十遍，见面还是没说</li>
+									<li>群里被质疑，立刻打三百字自证</li>
+									<li>事后反复回放「我当时应该那样说」</li>
+								</ul>
+							</div>
+						</div>
+						<div class="jj-drill">
+							<div>
+								<p class="k">刻意练法</p>
+								<p class="v">今天遇到一次误解，只回一句事实，然后闭嘴。把省下的十分钟拿去推进那件事本身。</p>
+							</div>
+							<label><input type="checkbox" data-drill="1" /><span>今天练了</span></label>
+						</div>
+						<div class="jj-selfscore">
+							<span class="lab">我这一重</span>
+							<input class="xf-range" type="range" min="0" max="5" step="1" value="0" data-self="1" aria-label="不解释 自评" />
+							<span class="val num" data-selfval="1">0</span>
+						</div>
+						<div class="jj-foot">
+							<span class="src">出处：《道德经》「善者不辩，辩者不善。」</span>
+							<a href="/stroop/">器械 · 斯特鲁普 →</a>
+						</div>
+					</section>
+
+					<section class="jj-realm xf-reveal" id="jj-2">
+						<div class="jj-realm-head">
+							<span class="no num">02</span>
+							<h3>不期待</h3>
+							<span class="score num" data-score="2">0 / 5</span>
+						</div>
+						<p class="def">大部分痛苦来自期待。把「别人应该怎么对我」从账本上划掉，只留下「我要把什么做出来」，内心才腾得出地方。</p>
+						<div class="jj-signs">
+							<div class="yes">
+								<h4>到了的样子</h4>
+								<ul>
+									<li>付出时不预算回报，回报来了当意外之喜</li>
+									<li>别人没按你想的回应，情绪波动不超过几分钟</li>
+									<li>关系里只谈自己愿意给的，不谈对方欠的</li>
+								</ul>
+							</div>
+							<div class="no">
+								<h4>还没到的样子</h4>
+								<ul>
+									<li>帮了忙就一直等那句谢谢</li>
+									<li>发了消息反复看有没有回</li>
+									<li>「我对他这么好，他怎么能这样」</li>
+								</ul>
+							</div>
+						</div>
+						<div class="jj-drill">
+							<div>
+								<p class="k">刻意练法</p>
+								<p class="v">今天做一件不告诉任何人的好事，做完立刻删掉「等人发现」的那个念头。</p>
+							</div>
+							<label><input type="checkbox" data-drill="2" /><span>今天练了</span></label>
+						</div>
+						<div class="jj-selfscore">
+							<span class="lab">我这一重</span>
+							<input class="xf-range" type="range" min="0" max="5" step="1" value="0" data-self="2" aria-label="不期待 自评" />
+							<span class="val num" data-selfval="2">0</span>
+						</div>
+						<div class="jj-foot">
+							<span class="src">出处：爱比克泰德《手册》—— 分清什么在你掌控之内，什么不在。</span>
+							<a href="/meditation/">器械 · 冥想 →</a>
+						</div>
+					</section>
+
+					<section class="jj-realm xf-reveal" id="jj-3">
+						<div class="jj-realm-head">
+							<span class="no num">03</span>
+							<h3>接受一切</h3>
+							<span class="score num" data-score="3">0 / 5</span>
+						</div>
+						<p class="def">先承认「事情已经这样了」，再转身找解法。接受不是认输，是停止跟事实吵架——跟事实吵架的人，永远输。</p>
+						<div class="jj-signs">
+							<div class="yes">
+								<h4>到了的样子</h4>
+								<ul>
+									<li>坏消息进来，第一句是「好，现在怎么办」</li>
+									<li>允许自己犯错，也允许别人让你失望</li>
+									<li>不公平的事发生了，先处理损失，再处理情绪</li>
+								</ul>
+							</div>
+							<div class="no">
+								<h4>还没到的样子</h4>
+								<ul>
+									<li>「怎么会这样」「不应该啊」循环播放</li>
+									<li>用愤怒代替行动，用抱怨代替方案</li>
+									<li>在脑子里反复修改已经发生的过去</li>
+								</ul>
+							</div>
+						</div>
+						<div class="jj-drill">
+							<div>
+								<p class="k">刻意练法</p>
+								<p class="v">今天遇到一件不顺，写下「事实是___」，只写事实不写评价，然后紧接着写下一步动作。</p>
+							</div>
+							<label><input type="checkbox" data-drill="3" /><span>今天练了</span></label>
+						</div>
+						<div class="jj-selfscore">
+							<span class="lab">我这一重</span>
+							<input class="xf-range" type="range" min="0" max="5" step="1" value="0" data-self="3" aria-label="接受一切 自评" />
+							<span class="val num" data-selfval="3">0</span>
+						</div>
+						<div class="jj-foot">
+							<span class="src">出处：弗兰克尔《活出意义来》—— 在刺激与反应之间有一个空间，你在那个空间里怎么选，决定了你是谁。</span>
+							<a href="/nback/">器械 · N-back →</a>
+						</div>
+					</section>
+
+					<section class="jj-realm xf-reveal" id="jj-4">
+						<div class="jj-realm-head">
+							<span class="no num">04</span>
+							<h3>延迟满足</h3>
+							<span class="score num" data-score="4">0 / 5</span>
+						</div>
+						<p class="def">为了长期的大目标，放弃眼前的小爽感。真正值钱的东西都需要时间攒——能等，本身就是一种能力。</p>
+						<div class="jj-signs">
+							<div class="yes">
+								<h4>到了的样子</h4>
+								<ul>
+									<li>能为三个月后的结果，今天拒绝一个立刻的舒服</li>
+									<li>把大目标切成每天可见的小进度，用进度替代即时快感</li>
+									<li>没有马上看到回报也能继续投入</li>
+								</ul>
+							</div>
+							<div class="no">
+								<h4>还没到的样子</h4>
+								<ul>
+									<li>计划做了三年，开始做了三次</li>
+									<li>一没反馈就换赛道</li>
+									<li>用「准备」代替「开始」</li>
+								</ul>
+							</div>
+						</div>
+						<div class="jj-drill">
+							<div>
+								<p class="k">刻意练法</p>
+								<p class="v">选一件长期的小事，今天只做两分钟并记录一行，连续七天不看结果、不评价进展。</p>
+							</div>
+							<label><input type="checkbox" data-drill="4" /><span>今天练了</span></label>
+						</div>
+						<div class="jj-selfscore">
+							<span class="lab">我这一重</span>
+							<input class="xf-range" type="range" min="0" max="5" step="1" value="0" data-self="4" aria-label="延迟满足 自评" />
+							<span class="val num" data-selfval="4">0</span>
+						</div>
+						<div class="jj-foot">
+							<span class="src">出处：米歇尔棉花糖实验（Stanford, 1972）—— 能等的那批孩子，后来在更多维度上走得更远。</span>
+							<a href="/span/">器械 · 序列记忆 →</a>
+						</div>
+					</section>
+
+					<section class="jj-realm xf-reveal" id="jj-5">
+						<div class="jj-realm-head">
+							<span class="no num">05</span>
+							<h3>孤独力</h3>
+							<span class="score num" data-score="5">0 / 5</span>
+						</div>
+						<p class="def">一个人待着不慌，而且能在独处里长出东西。扛得住孤独的人，才配得上人群的掌声——所有成长都发生在没人的时候。</p>
+						<div class="jj-signs">
+							<div class="yes">
+								<h4>到了的样子</h4>
+								<ul>
+									<li>独处时不急着找屏幕填满</li>
+									<li>能一个人吃饭、走路、做事，且觉得舒服</li>
+									<li>有只属于自己、不依赖他人参与的兴趣</li>
+								</ul>
+							</div>
+							<div class="no">
+								<h4>还没到的样子</h4>
+								<ul>
+									<li>一空下来就刷手机，怕安静</li>
+									<li>没人约就觉得自己不被需要</li>
+									<li>独处时只有消耗，没有产出</li>
+								</ul>
+							</div>
+						</div>
+						<div class="jj-drill">
+							<div>
+								<p class="k">刻意练法</p>
+								<p class="v">今天留二十分钟不带手机独处，只做一件小事，结束后写一行感受——不评判好坏。</p>
+							</div>
+							<label><input type="checkbox" data-drill="5" /><span>今天练了</span></label>
+						</div>
+						<div class="jj-selfscore">
+							<span class="lab">我这一重</span>
+							<input class="xf-range" type="range" min="0" max="5" step="1" value="0" data-self="5" aria-label="孤独力 自评" />
+							<span class="val num" data-selfval="5">0</span>
+						</div>
+						<div class="jj-foot">
+							<span class="src">出处：温尼科特《独处的能力》（1958）—— 能独处是情绪成熟的标志之一。</span>
+							<a href="/meditation/">器械 · 冥想 →</a>
+						</div>
+					</section>
+
+					<section class="jj-realm xf-reveal" id="jj-6">
+						<div class="jj-realm-head">
+							<span class="no num">06</span>
+							<h3>专注力</h3>
+							<span class="score num" data-score="6">0 / 5</span>
+						</div>
+						<p class="def">这个时代最稀缺的能力。能进入深度状态的人，产出是碎片化工作的数倍——而深度是可以练出来的。</p>
+						<div class="jj-signs">
+							<div class="yes">
+								<h4>到了的样子</h4>
+								<ul>
+									<li>能连续四十分钟只做一件事，不摸手机</li>
+									<li>开始工作前有固定的进入仪式</li>
+									<li>被打断后能在两分钟内回到原来的深度</li>
+								</ul>
+							</div>
+							<div class="no">
+								<h4>还没到的样子</h4>
+								<ul>
+									<li>每五分钟切一次窗口</li>
+									<li>把「同时做几件事」当成效率高</li>
+									<li>一天结束，说不出自己完成了什么</li>
+								</ul>
+							</div>
+						</div>
+						<div class="jj-drill">
+							<div>
+								<p class="k">刻意练法</p>
+								<p class="v">今天开一个二十五分钟的单任务块，手机放到另一个房间，结束后记录实际完成量。</p>
+							</div>
+							<label><input type="checkbox" data-drill="6" /><span>今天练了</span></label>
+						</div>
+						<div class="jj-selfscore">
+							<span class="lab">我这一重</span>
+							<input class="xf-range" type="range" min="0" max="5" step="1" value="0" data-self="6" aria-label="专注力 自评" />
+							<span class="val num" data-selfval="6">0</span>
+						</div>
+						<div class="jj-foot">
+							<span class="src">出处：契克森米哈赖「心流」；卡尔·纽波特《深度工作》。</span>
+							<a href="/schulte/">器械 · 舒尔特方格 →</a>
+						</div>
+					</section>
+
+					<section class="jj-realm xf-reveal" id="jj-7">
+						<div class="jj-realm-head">
+							<span class="no num">07</span>
+							<h3>钝感力</h3>
+							<span class="score num" data-score="7">0 / 5</span>
+						</div>
+						<p class="def">对无关紧要的负面信息有天然的屏蔽力。不被冷嘲热讽、短期波动和噪音带着走——不是麻木，是分得清什么值得反应。</p>
+						<div class="jj-signs">
+							<div class="yes">
+								<h4>到了的样子</h4>
+								<ul>
+									<li>冷嘲热讽听过就过，不往心里存</li>
+									<li>分得清「有用的批评」和「只是情绪」</li>
+									<li>短期波动不改长期判断</li>
+								</ul>
+							</div>
+							<div class="no">
+								<h4>还没到的样子</h4>
+								<ul>
+									<li>一句话琢磨三天</li>
+									<li>把所有人的评价都当成判决</li>
+									<li>因为一条差评推翻整件事</li>
+								</ul>
+							</div>
+						</div>
+						<div class="jj-drill">
+							<div>
+								<p class="k">刻意练法</p>
+								<p class="v">今天收到一句不舒服的话，写下「这条信息能让我改什么」。若答案是「没有」，就归档，不处理。</p>
+							</div>
+							<label><input type="checkbox" data-drill="7" /><span>今天练了</span></label>
+						</div>
+						<div class="jj-selfscore">
+							<span class="lab">我这一重</span>
+							<input class="xf-range" type="range" min="0" max="5" step="1" value="0" data-self="7" aria-label="钝感力 自评" />
+							<span class="val num" data-selfval="7">0</span>
+						</div>
+						<div class="jj-foot">
+							<span class="src">出处：渡边淳一《钝感力》。</span>
+							<a href="/stroop/">器械 · 斯特鲁普 →</a>
+						</div>
+					</section>
+
+					<section class="jj-realm xf-reveal" id="jj-8">
+						<div class="jj-realm-head">
+							<span class="no num">08</span>
+							<h3>极致自律</h3>
+							<span class="score num" data-score="8">0 / 5</span>
+						</div>
+						<p class="def">对自己要求精确，不是苛刻。自律的本质是对自己生命的极致尊重——它既包含逼自己开始，也包含准自己休息。</p>
+						<div class="jj-signs">
+							<div class="yes">
+								<h4>到了的样子</h4>
+								<ul>
+									<li>有固定的作息与启动流程，不靠心情</li>
+									<li>说到做到，对自己也一样</li>
+									<li>该停的时候停得下来</li>
+								</ul>
+							</div>
+							<div class="no">
+								<h4>还没到的样子</h4>
+								<ul>
+									<li>计划靠灵感，执行靠情绪</li>
+									<li>「我今天状态不好」是万能借口</li>
+									<li>自律只体现在惩罚自己，不体现在照顾自己</li>
+								</ul>
+							</div>
+						</div>
+						<div class="jj-drill">
+							<div>
+								<p class="k">刻意练法</p>
+								<p class="v">定一个每天固定时间、固定两分钟的动作，连续七天不改时间、不加量、不减量。</p>
+							</div>
+							<label><input type="checkbox" data-drill="8" /><span>今天练了</span></label>
+						</div>
+						<div class="jj-selfscore">
+							<span class="lab">我这一重</span>
+							<input class="xf-range" type="range" min="0" max="5" step="1" value="0" data-self="8" aria-label="极致自律 自评" />
+							<span class="val num" data-selfval="8">0</span>
+						</div>
+						<div class="jj-foot">
+							<span class="src">出处：康德 —— 自由不是想做什么就做什么，而是不想做什么就能不做什么。</span>
+							<a href="/math/">器械 · 心算 →</a>
+						</div>
+					</section>
+
+					<section class="jj-realm xf-reveal" id="jj-9">
+						<div class="jj-realm-head">
+							<span class="no num">09</span>
+							<h3>空杯心态</h3>
+							<span class="score num" data-score="9">0 / 5</span>
+						</div>
+						<p class="def">永远保持能学进去的状态，不给自己设限。昨天的经验，很可能就是今天看不懂新问题的原因。</p>
+						<div class="jj-signs">
+							<div class="yes">
+								<h4>到了的样子</h4>
+								<ul>
+									<li>听到不同意见先问「他看到了什么我没看到」</li>
+									<li>敢当众承认「这个我不会」</li>
+									<li>定期清空一次自己的方法论</li>
+								</ul>
+							</div>
+							<div class="no">
+								<h4>还没到的样子</h4>
+								<ul>
+									<li>「我早就知道了」挂在嘴边</li>
+									<li>用过去的成功解释所有新问题</li>
+									<li>只找支持自己的证据</li>
+								</ul>
+							</div>
+						</div>
+						<div class="jj-drill">
+							<div>
+								<p class="k">刻意练法</p>
+								<p class="v">今天找一个你反对的观点，认真写出它成立的一个理由——写不出来就说明你还没真懂它。</p>
+							</div>
+							<label><input type="checkbox" data-drill="9" /><span>今天练了</span></label>
+						</div>
+						<div class="jj-selfscore">
+							<span class="lab">我这一重</span>
+							<input class="xf-range" type="range" min="0" max="5" step="1" value="0" data-self="9" aria-label="空杯心态 自评" />
+							<span class="val num" data-selfval="9">0</span>
+						</div>
+						<div class="jj-foot">
+							<span class="src">出处：铃木俊隆《禅者的初心》—— 初学者的心里有各种可能，专家的心里没有。</span>
+							<a href="/nback/">器械 · N-back →</a>
+						</div>
+					</section>
+
+					<section class="jj-realm xf-reveal" id="jj-10">
+						<div class="jj-realm-head">
+							<span class="no num">10</span>
+							<h3>死磕精神</h3>
+							<span class="score num" data-score="10">0 / 5</span>
+						</div>
+						<p class="def">不达目的誓不罢休，对品质极致追求。不是蛮干，是认准了就不撒手——失败之后第一反应是换方法，不是换目标。</p>
+						<div class="jj-signs">
+							<div class="yes">
+								<h4>到了的样子</h4>
+								<ul>
+									<li>失败后第一反应是「换个方法再来」</li>
+									<li>对关键细节不肯将就</li>
+									<li>能长期盯一件事，不被新鲜感带走</li>
+								</ul>
+							</div>
+							<div class="no">
+								<h4>还没到的样子</h4>
+								<ul>
+									<li>遇到第一个阻力就换目标</li>
+									<li>「差不多得了」是口头禅</li>
+									<li>用努力感代替结果</li>
+								</ul>
+							</div>
+						</div>
+						<div class="jj-drill">
+							<div>
+								<p class="k">刻意练法</p>
+								<p class="v">挑一件你一直「差不多」的事，今天多花二十分钟，把它做到自己挑不出毛病为止。</p>
+							</div>
+							<label><input type="checkbox" data-drill="10" /><span>今天练了</span></label>
+						</div>
+						<div class="jj-selfscore">
+							<span class="lab">我这一重</span>
+							<input class="xf-range" type="range" min="0" max="5" step="1" value="0" data-self="10" aria-label="死磕精神 自评" />
+							<span class="val num" data-selfval="10">0</span>
+						</div>
+						<div class="jj-foot">
+							<span class="src">出处：稻盛和夫 —— 付出不亚于任何人的努力。</span>
+							<a href="/span/">器械 · 序列记忆 →</a>
+						</div>
+					</section>
+				</div>
+			</div>
+
+			<!-- 刺激—反应 -->
+			<section class="xf-sec xf-reveal" id="cases">
+				<div class="xf-sec-head">
+					<span class="idx">照</span>
+					<h2>同一件事，两种反应</h2>
+					<span class="aside">点场景切换</span>
+				</div>
+				<p class="sub">境界不在嘴上，在刺激进来的那三秒。六个真实场景，左边是旧回路，右边是练过之后的回路。</p>
+				<div class="jj-cases" id="jj-cases" role="group" aria-label="场景选择"></div>
+				<div id="jj-case-stack">
+					<article class="jj-case">
+						<p class="stim">被当众否定：「你这个方案根本不行。」</p>
+						<div class="pair">
+							<div class="low"><h4>旧回路</h4>脸先热，立刻反驳或立刻沉默，回家路上反复回放，第二天开始怀疑自己整个人的能力。</div>
+							<div class="high"><h4>练过之后</h4>先停三秒，承认「这句话让我不舒服」，然后只问一句：「具体哪一部分不行？」把评价转成信息。</div>
+						</div>
+						<p class="tag">用到：<b>不解释 · 钝感力 · 接受一切</b></p>
+					</article>
+					<article class="jj-case">
+						<p class="stim">结果还没出：体检报告、面试反馈、等待回复。</p>
+						<div class="pair">
+							<div class="low"><h4>旧回路</h4>反复刷新，睡不着，把每种坏结果都在脑子里演一遍，什么都做不下去。</div>
+							<div class="high"><h4>练过之后</h4>承认「我现在不知道」，把注意力放回今天能推进的事。等待本身也是一种能力，不是空白。</div>
+						</div>
+						<p class="tag">用到：<b>接受一切 · 不期待 · 专注力</b></p>
+					</article>
+					<article class="jj-case">
+						<p class="stim">被误解：你做的事被说成另一个动机。</p>
+						<div class="pair">
+							<div class="low"><h4>旧回路</h4>立刻长篇自证，越描越黑，最后既没澄清也没做事，还搭上一整天情绪。</div>
+							<div class="high"><h4>练过之后</h4>只回一句事实，然后停。把剩下的力气用来让结果自己说话——理解你的人不需要，不理解的人解释了也没用。</div>
+						</div>
+						<p class="tag">用到：<b>不解释 · 钝感力</b></p>
+					</article>
+					<article class="jj-case">
+						<p class="stim">一个人待着：周末没人约，晚上没人说话。</p>
+						<div class="pair">
+							<div class="low"><h4>旧回路</h4>用短视频填满每一秒，越刷越空，睡前觉得自己不被需要。</div>
+							<div class="high"><h4>练过之后</h4>把独处当成产出时段：读、写、练、走。二十分钟不带手机，结束后写一行感受。</div>
+						</div>
+						<p class="tag">用到：<b>孤独力 · 延迟满足</b></p>
+					</article>
+					<article class="jj-case">
+						<p class="stim">努力没回报：坚持了一个月，什么都没变。</p>
+						<div class="pair">
+							<div class="low"><h4>旧回路</h4>断定「这条路不适合我」，换赛道，重新立 flag，三个月后回到原点。</div>
+							<div class="high"><h4>练过之后</h4>先检查方法再检查方向。把反馈周期拉长到季度，用每天的小进度替代即时回报。</div>
+						</div>
+						<p class="tag">用到：<b>延迟满足 · 死磕精神 · 空杯心态</b></p>
+					</article>
+					<article class="jj-case">
+						<p class="stim">被超越：同起步的人明显走到你前面。</p>
+						<div class="pair">
+							<div class="low"><h4>旧回路</h4>找对方的运气成分，贬低那条路，或者干脆放弃自己的路。</div>
+							<div class="high"><h4>练过之后</h4>承认差距，去问他做对了什么。空杯不是谦虚的姿态，是真的把杯子倒空装东西。</div>
+						</div>
+						<p class="tag">用到：<b>空杯心态 · 不期待 · 死磕精神</b></p>
+					</article>
+				</div>
+			</section>
+
+			<!-- 二十一日 -->
+			<section class="xf-sec xf-reveal" id="plan">
+				<div class="xf-sec-head">
+					<span class="idx">练</span>
+					<h2>二十一日刻意练习</h2>
+					<span class="aside">勾选存本机</span>
+				</div>
+				<p class="sub">三周，三个主题。每天一件小事，做完勾一下。不求满分，求连续。</p>
+				<div class="xf-progress" style="margin: 0 0 16px">
+					<svg class="xf-ring" viewBox="0 0 56 56" aria-hidden="true">
+						<circle class="bg" cx="28" cy="28" r="24" fill="none" stroke-width="5" />
+						<circle class="fg" id="jj-plan-ring" cx="28" cy="28" r="24" fill="none" stroke-width="5" />
+					</svg>
+					<div>
+						<div class="pnum"><span id="jj-plan-done">0</span> / 21 天</div>
+						<div class="plabel" id="jj-plan-label">还没开始。第一周只收注意力，不加任务。</div>
+					</div>
+					<button class="xf-btn" type="button" id="jj-plan-clear" style="margin-left: auto">清空重来</button>
+				</div>
+				<div class="jj-weeks">
+					<div class="wk">
+						<h4>第一周 · 收</h4>
+						<p>把散在外面的注意力收回来</p>
+						<ul class="xf-check" id="jj-plan-a">
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">01</span>一次误解只回一句事实，然后闭嘴。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">02</span>做一件不告诉任何人的好事。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">03</span>写下「事实是___」，不写评价，只写下一步。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">04</span>一句不舒服的话：问「能让我改什么」，答没有就归档。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">05</span>二十五分钟单任务块，手机放另一个房间。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">06</span>二十分钟不带手机独处，写一行感受。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">07</span>回看这一周：哪一次我差点又解释了？</span></label></li>
+						</ul>
+					</div>
+					<div class="wk">
+						<h4>第二周 · 立</h4>
+						<p>把秩序立起来，不靠心情</p>
+						<ul class="xf-check" id="jj-plan-b">
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">08</span>定一个固定时间、固定两分钟的动作，今天起不改时间。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">09</span>长期小事做两分钟，记录一行，不看结果。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">10</span>挑一件「差不多」的事，多花二十分钟做到挑不出毛病。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">11</span>找一个你反对的观点，写出它成立的一个理由。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">12</span>失败一次，只换方法不换目标，再来一遍。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">13</span>该停的时候准时停，把休息也写进计划。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">14</span>回看：哪一天是靠心情做的？把它换成流程。</span></label></li>
+						</ul>
+					</div>
+					<div class="wk">
+						<h4>第三周 · 合</h4>
+						<p>把十重用进真实的事</p>
+						<ul class="xf-check" id="jj-plan-c">
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">15</span>挑自评最低的那一重，今天专门磨它一次。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">16</span>等待一件没结果的事，期间照常推进别的。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">17</span>被否定一次，只问「具体哪一部分」。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">18</span>向一个比你强的人请教他做对了什么。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">19</span>一个人完成一件完整的事，不找人陪。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">20</span>去本站练一轮，把「不想练仍练了」记下来。</span></label></li>
+							<li><label><input type="checkbox" /><span class="txt"><span class="day">21</span>重打一次自评分，对比第一天的图谱。</span></label></li>
+						</ul>
+					</div>
+				</div>
+				<p class="xf-note" id="jj-plan-empty" hidden style="border-left-color: var(--x-gold); background: var(--x-gold-soft); color: var(--x-ink)">
+					二十一天勾满。境界不是背下来的，是在真实经历里一次次磨出来的——下一步回到自评，看看哪一重真的动了。
+				</p>
+			</section>
+
+			<!-- 与知行合一 -->
+			<section class="xf-sec xf-reveal" id="link">
+				<div class="xf-card paper">
+					<h3>心境是体，知行是用</h3>
+					<div class="xf-prose">
+						<p>
+							这十重讲的是<strong>你变成了什么样的人</strong>；<a href="/zhixing/">知行合一</a>讲的是<strong>你怎么变成那样的人</strong>。
+							两页是一套东西的两面：不解释、钝感力、接受一切，都是把「道理」压进潜意识之后自然长出来的反应，
+							不是靠当场忍住。
+						</p>
+						<p>
+							所以顺序是：先在这一页找到最弱的一重 → 去知行合一页用「事上磨」的五步功夫磨它 → 二十一天后回来重打分。
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- 出处 -->
+			<section class="xf-sec xf-reveal" id="src">
+				<div class="xf-sec-head">
+					<span class="idx">源</span>
+					<h2>出处与参考</h2>
+				</div>
+				<div class="xf-card xf-src">
+					<p style="margin: 0 0 6px; color: var(--ink-2); font-weight: 700">本页参考的视频</p>
+					<ul>
+						<li>抖音 ·「内心强大到可怕的十种境界」（#心境 #认知 #思维 #个人成长）：<a href="https://v.douyin.com/lAqFZm_8XMQ/" rel="noopener noreferrer" target="_blank">https://v.douyin.com/lAqFZm_8XMQ/</a></li>
+					</ul>
+					<p style="margin: 14px 0 6px; color: var(--ink-2); font-weight: 700">十重清单与延伸出处</p>
+					<ul>
+						<li>不解释 —— 《道德经》「善者不辩，辩者不善」</li>
+						<li>不期待 —— 爱比克泰德《手册》（斯多葛学派的控制二分）</li>
+						<li>接受一切 —— 维克多·弗兰克尔《活出意义来》（1946）</li>
+						<li>延迟满足 —— 沃尔特·米歇尔棉花糖实验（Stanford, 1972）</li>
+						<li>孤独力 —— 唐纳德·温尼科特《独处的能力》（1958）</li>
+						<li>专注力 —— 米哈里·契克森米哈赖「心流」；卡尔·纽波特《深度工作》</li>
+						<li>钝感力 —— 渡边淳一《钝感力》</li>
+						<li>极致自律 —— 康德论自由与自律</li>
+						<li>空杯心态 —— 铃木俊隆《禅者的初心》（1970）</li>
+						<li>死磕精神 —— 稻盛和夫「付出不亚于任何人的努力」</li>
+					</ul>
+					<p class="xf-note" style="margin: 14px 0 0">
+						十重清单取自参考视频的通行版本；各重的「到了 / 还没到」信号与练法为本页编写的可操作化描述，
+						不是量表，也不构成心理诊断。自评只存在你这台浏览器里。
+					</p>
+				</div>
+			</section>
+
+			<a class="xf-next" href="/zhixing/">
+				<span>
+					<span class="k">心法阁 · 其一</span>
+					<span class="t">知行合一 · 把道理压进潜意识</span>
+				</span>
+				<span class="arrow" aria-hidden="true">→</span>
+			</a>
+
+			<p class="foot-note" style="color: var(--ink-3); font-size: 13px; text-align: center; margin: 26px 0 0">
+				心法阁不产生训练记录 · 自评与勾选只存本机浏览器
+			</p>
+		</main>
+
+		<script type="module" src="/assets/js/jingjie/page.js"></script>
+	</body>
+</html>
